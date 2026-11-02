@@ -10,7 +10,7 @@ pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.vers
 
 
 const Resume = () => {
-    const filePath = "https://danielwambua.dev/downloads/Daniel-Wambua-CV.pdf";
+    const filePath = "https://cv.havocsec.me/downloads/Daniel-Wambua-CV.pdf";
     const [numPages, setNumPages] = useState(0);
 
     const onDocumentLoadSuccess = ({ numPages }) => {
