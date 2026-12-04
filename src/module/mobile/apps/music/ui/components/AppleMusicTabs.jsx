@@ -1,4 +1,4 @@
-import { Search, Play, Plus, Clock, Music4, Heart, Radio, Flame, Sparkles } from "lucide-react";
+import { Search, Play, Plus, Clock, Music4, Heart, Radio, Sparkles } from "lucide-react";
 
 const AppleMusicTabs = ({
   activeTab,
@@ -17,7 +17,7 @@ const AppleMusicTabs = ({
 }) => {
   const quickSearchTags = [
     "Lofi Beats",
-    "Bongo Flava",
+    "Pop Music",
     "Taylor Swift",
     "Workout Hits",
     "Gym Bass",
@@ -28,7 +28,7 @@ const AppleMusicTabs = ({
     {
       title: "Heavy Rotation",
       subtitle: "Your daily music digest",
-      query: "Bongo Flava",
+      query: "Pop Music",
       coverUrl:
         "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=500&auto=format&fit=crop&q=80",
     },
@@ -56,9 +56,8 @@ const AppleMusicTabs = ({
   ];
 
   const browseCategories = [
-    { name: "Bongo Flava", query: "Bongo Flava", icon: <Flame size={16} /> },
     { name: "Reggae Music", query: "Reggae", icon: <Music4 size={16} /> },
-    { name: "Pop Music", query: "Imagine Dragons", icon: <Sparkles size={16} /> },
+    { name: "Pop Music", query: "Pop Music", icon: <Sparkles size={16} /> },
     { name: "Romantic", query: "Romantic Soul", icon: <Heart size={16} /> },
     { name: "Global Chart", query: "Top Global Hits", icon: <Radio size={16} /> },
   ];

@@ -80,7 +80,7 @@ const useMusic = () => {
       try {
         const clientId = process.env.NEXT_PUBLIC_JAMENDO_CLIENT_ID;
 
-        let params = `client_id=${clientId}&format=json&limit=25`;
+        let params = `client_id=${clientId}&format=json&limit=25&include=musicinfo`;
         if (searchQuery.trim() !== "") {
           params += `&search=${encodeURIComponent(searchQuery)}`;
         } else {
@@ -91,13 +91,13 @@ const useMusic = () => {
             case "Listen Now":
               params += `&tags=lofi&order=popularity_total_desc`;
               break;
-            case "Bongo Flava":
-              params += `&search=${encodeURIComponent("bongo flava")}&order=popularity_total_desc`;
+            case "Pop Music":
+              params += `&tags=pop&order=popularity_total_desc`;
               break;
             case "Reggae Music":
               params += `&tags=reggae&order=popularity_total_desc`;
               break;
-            case "English Music":
+            case "Rock Music":
               params += `&tags=rock&order=popularity_total_desc`;
               break;
             case "Recently Added":
@@ -136,7 +136,7 @@ const useMusic = () => {
               coverText: getCoverEmoji(track.name),
               coverUrl: coverUrl,
               url: track.audio,
-              language: "English",
+              language: track.musicinfo?.lang || "Unknown",
             };
           });
           setTracks(formattedTracks);

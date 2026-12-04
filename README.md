@@ -74,7 +74,7 @@ Use the Next.js framework preset and its default output handling. If this Vercel
 
 - `GROQ_API_KEY` enables Siri's AI responses. Keep it server-side.
 - `NEXT_PUBLIC_TMDB_API_KEY` enables movie and TV data in the Apple TV app.
-- `NEXT_PUBLIC_JAMENDO_CLIENT_ID` provides music data; `.env.example` includes a public client ID.
+- `NEXT_PUBLIC_JAMENDO_CLIENT_ID` provides music data; create your own Jamendo app and set its client ID.
 - Set `NEXT_PUBLIC_GROQ_TTS_ENABLED=true` to use Groq's Diana voice instead of browser speech. Accept the Orpheus terms first, then set the flag and `GROQ_API_KEY` in Vercel's Production environment.
 - The production canonical URL, sitemap, and social metadata use `PORTFOLIO_URL` in
   `src/constants/env.js` (`https://macfolio.havocx.me`). `SITE_URL` is an optional local override.
@@ -83,11 +83,11 @@ See [`.env.example`](./.env.example) for the remaining optional settings. Public
 
 ### Jamendo setup
 
-1. Sign in to the [Jamendo Developer Portal](https://devportal.jamendo.com/) and create an application.
-2. Copy its `client_id` into `NEXT_PUBLIC_JAMENDO_CLIENT_ID` in `.env.local` or Vercel's Production environment.
-3. Rebuild or redeploy the portfolio to load music from Jamendo.
+1. Sign in to the [Jamendo Developer Portal](https://devportal.jamendo.com/) and register an application.
+2. Open that application in the portal and copy its **client ID**. This is an application identifier, not the numeric user ID shown on your Jamendo profile.
+3. Set the client ID as `NEXT_PUBLIC_JAMENDO_CLIENT_ID` in `.env.local` or Vercel's Production environment, then rebuild or redeploy.
 
-The music app uses Jamendo's public catalog, so it does not need your Jamendo user ID or an OAuth login. If another integration needs your numeric user ID, look it up through the [Jamendo users API](https://developer.jamendo.com/v3.0/users) using your username and client ID.
+The music app uses Jamendo's public catalog, so it does not need your Jamendo user ID or an OAuth login. The client ID identifies your application; it does not control which tracks or languages the API returns. The Pop and Reggae categories filter Jamendo's genre tags, and the catalog does not guarantee a track's lyric language. If another integration needs your numeric user ID, look it up through the [Jamendo users API](https://developer.jamendo.com/v3.0/users) using your username and client ID.
 
 ## Useful Commands
 
