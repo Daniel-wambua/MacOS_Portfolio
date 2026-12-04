@@ -73,7 +73,7 @@ In Project Settings → Build and Development Settings → Framework Settings, s
 - `GROQ_API_KEY` enables Siri's AI responses. Keep it server-side.
 - `NEXT_PUBLIC_TMDB_API_KEY` enables movie and TV data in the Apple TV app.
 - `NEXT_PUBLIC_JAMENDO_CLIENT_ID` provides music data. Replace the sample ID in `.env.example` with one from your Jamendo developer application.
-- `NEXT_PUBLIC_GROQ_TTS_ENABLED` enables Groq voice output when your Groq account supports it.
+- Set `NEXT_PUBLIC_GROQ_TTS_ENABLED=true` to use Groq Orpheus voice (Diana) instead of browser speech. Accept the Orpheus terms first; set this flag and `GROQ_API_KEY` in Vercel's Production environment, then redeploy. Keep the API key server-side.
 - `SITE_URL` sets the preferred public URL for canonical links and the sitemap; set it to `https://portfolio.havocsec.me` in Vercel's Production environment.
 
 See [`.env.example`](./.env.example) for the remaining optional settings. Public profile and project links live in [`src/constants/env.js`](./src/constants/env.js).

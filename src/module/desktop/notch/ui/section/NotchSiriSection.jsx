@@ -114,7 +114,7 @@ const Siri = () => {
     synthRef.current.speak(utterance);
   };
 
-  // Main Premium TTS helper (using Groq hannah voice)
+  // Groq TTS uses the Diana voice configured by the speech route.
   const speakText = async (text) => {
     if (isMuted) return;
 
@@ -131,7 +131,7 @@ const Siri = () => {
       const response = await fetch("/api/groq/speech", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ input: text, voice: "hannah" }),
+        body: JSON.stringify({ input: text }),
       });
 
       if (!response.ok) {
