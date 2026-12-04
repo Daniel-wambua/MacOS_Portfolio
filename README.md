@@ -32,7 +32,7 @@ Explore Daniel's work through project folders, app windows, a dock, and desktop 
 
 <!-- Upload the video to GitHub and paste its generated link here. -->
 
-https://github.com/user-attachments/assets/905d6356-7435-469f-bf9e-114680374458
+https://github.com/user-attachments/assets/4ee60ebe-a9db-4bfa-b6b1-8b287795b31f
 
 ## Features
 
