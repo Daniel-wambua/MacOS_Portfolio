@@ -3,6 +3,7 @@ import { Globe, RefreshCw, X } from "lucide-react";
 import VSCodeTabs from "../components/VSCodeTabs";
 import VSCodeEditor from "../components/VSCodeEditor";
 import VSCodeTerminalSection from "./VSCodeTerminalSection";
+import { PORTFOLIO_URL } from "@constants/env";
 
 const VSCodeEditorSection = ({
   openFiles,
@@ -29,9 +30,12 @@ const VSCodeEditorSection = ({
 }) => {
   const [reloadKey, setReloadKey] = useState(0);
   const [previewUrl, setPreviewUrl] = useState("/vscode-preview");
+  const [isLiveSite, setIsLiveSite] = useState(false);
 
   useEffect(() => {
-    setPreviewUrl(`${window.location.origin}/vscode-preview`);
+    const isPortfolioOrigin = window.location.origin === PORTFOLIO_URL;
+    setIsLiveSite(isPortfolioOrigin);
+    setPreviewUrl(isPortfolioOrigin ? PORTFOLIO_URL : `${window.location.origin}/vscode-preview`);
   }, []);
 
   const handleReload = () => {
@@ -102,7 +106,7 @@ const VSCodeEditorSection = ({
           />
         </div>
 
-        {/* Draggable Vertical Divider for Live Preview */}
+        {/* Draggable Vertical Divider for Portfolio Preview */}
         {showSplitPreview && (
           <div
             className="w-[4px] hover:w-[6px] bg-transparent hover:bg-[#007acc]/30 active:bg-[#007acc] cursor-col-resize transition-all shrink-0 select-none z-20 -mx-[2px]"
@@ -128,7 +132,7 @@ const VSCodeEditorSection = ({
           />
         )}
 
-        {/* Live Preview Panel */}
+        {/* Live Portfolio Preview */}
         {showSplitPreview && (
           <div
             style={{ width: `${previewWidth}px`, maxWidth: "60%" }}
@@ -139,11 +143,21 @@ const VSCodeEditorSection = ({
               <div className="flex items-center gap-2">
                 <Globe size={13} className="text-[#007acc]" />
                 <span className="text-[11px] font-bold text-[#333333] tracking-wide">
-                  Live Preview: Current Site
+                  {isLiveSite ? "Live Portfolio Preview" : "Portfolio Demo Preview"}
                 </span>
-                <span className="flex items-center gap-1 text-[9px] bg-green-50 text-green-600 px-1.5 py-0.5 rounded border border-green-200 font-bold uppercase tracking-wider scale-95">
-                  <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                  Live
+                <span
+                  title={
+                    isLiveSite
+                      ? "Showing the portfolio on its own domain."
+                      : "The live site blocks cross-origin frames; this local demo is used until deployment on the portfolio domain."
+                  }
+                  className={`flex items-center gap-1 text-[9px] px-1.5 py-0.5 rounded border font-bold uppercase tracking-wider scale-95 ${
+                    isLiveSite
+                      ? "bg-green-50 text-green-700 border-green-200"
+                      : "bg-blue-50 text-blue-700 border-blue-200"
+                  }`}
+                >
+                  {isLiveSite ? "Live site" : "Local demo"}
                 </span>
               </div>
               <div className="flex items-center gap-1">
@@ -169,12 +183,12 @@ const VSCodeEditorSection = ({
               <div className="flex-1 bg-[#f3f3f3] rounded border border-[#e5e5e5] px-2.5 py-0.5 text-[10px] text-[#616161] font-mono select-all flex items-center justify-between">
                 <span>{previewUrl}</span>
                 <a
-                  href={previewUrl}
+                  href={PORTFOLIO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#007acc] hover:underline"
                 >
-                  Open External
+                  Open Live Site
                 </a>
               </div>
             </div>
@@ -184,7 +198,9 @@ const VSCodeEditorSection = ({
               <iframe
                 key={reloadKey}
                 src={previewUrl}
-                title="Portfolio Live Preview"
+                title={
+                  isLiveSite ? "Live portfolio website preview" : "Local portfolio demo preview"
+                }
                 className="w-full h-full border-none"
                 style={{ background: "#ffffff" }}
               />

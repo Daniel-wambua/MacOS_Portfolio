@@ -47,10 +47,8 @@ const useNavbar = () => {
   const activeAppKey = getActiveApp();
 
   useEffect(() => {
-    document.body.classList.toggle("theme-light", !settings.darkMode);
-    document.body.classList.toggle("theme-dark", settings.darkMode);
     document.body.classList.toggle("night-light-active", settings.nightLight);
-  }, [settings.darkMode, settings.nightLight]);
+  }, [settings.nightLight]);
 
   useEffect(() => {
     document.documentElement.style.setProperty("--system-brightness", settings.brightness);

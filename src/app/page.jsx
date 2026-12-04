@@ -8,11 +8,14 @@ import gsap from "gsap";
 import { useState, useEffect } from "react";
 import useWindowsStore from "@store/window";
 import GlobalAudio from "@module/shared/ui/components/GlobalAudio";
+import useSystemAppearance from "@module/shared/hooks/useSystemAppearance";
 
 import { Draggable } from "gsap/Draggable";
 gsap.registerPlugin(Draggable);
 
 export default function Page() {
+  useSystemAppearance();
+
   const [isMounted, setIsMounted] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [developerToolsDetected, setDeveloperToolsDetected] = useState(false);

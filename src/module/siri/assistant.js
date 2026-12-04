@@ -332,11 +332,15 @@ const handleSettingsCommand = (query, actions) => {
     const next = containsTerm(query, "toggle")
       ? !actions.systemSettings?.darkMode
       : (switchIntent ?? true);
-    return setSetting("darkMode", next, `Dark mode turned ${next ? "on" : "off"}.`);
+    return setSetting(
+      "appearanceMode",
+      next ? "dark" : "light",
+      `Dark mode turned ${next ? "on" : "off"}.`,
+    );
   }
 
   if (containsTerm(query, "light mode") || containsTerm(query, "light theme")) {
-    return setSetting("darkMode", false, "Light mode is on.");
+    return setSetting("appearanceMode", "light", "Light mode is on.");
   }
 
   if (hasSwitchIntent && (containsTerm(query, "focus") || containsTerm(query, "do not disturb"))) {
