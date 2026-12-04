@@ -42,11 +42,11 @@ const useWindowsStore = create(
     isSiriOpen: false,
     isAboutPortfolioOpen: false,
     systemSettings: {
+      appearanceMode: "light",
       wifi: true,
       bluetooth: true,
       airdrop: false,
-      darkMode: true,
-      appearanceMode: "dark",
+      darkMode: false,
       focusMode: false,
       brightness: 100,
       soundLevel: 45,

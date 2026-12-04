@@ -42,6 +42,47 @@ const WidgetPreview = ({ type }) => {
     );
   }
 
+  if (type === "profile") {
+    return (
+      <div className="flex h-full w-full items-center gap-2 bg-gradient-to-r from-blue-950 to-indigo-950 px-3 text-white">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-400/40 text-[9px] font-bold">
+          DW
+        </span>
+        <span className="min-w-0">
+          <span className="block truncate text-[10px] font-semibold">Daniel Wambua</span>
+          <span className="block truncate text-[8px] text-white/60">Security &amp; software</span>
+        </span>
+      </div>
+    );
+  }
+
+  if (type === "featured-projects") {
+    return (
+      <div className="flex h-full w-full flex-col justify-center gap-1 bg-gradient-to-r from-violet-950 to-fuchsia-950 px-3 text-white">
+        {["BlackBook MCP", "Vanta", "CyberHub"].map((project) => (
+          <span key={project} className="truncate rounded bg-white/10 px-2 py-0.5 text-[8px]">
+            {project}
+          </span>
+        ))}
+      </div>
+    );
+  }
+
+  if (type === "tech-stack") {
+    return (
+      <div className="grid h-full w-full grid-cols-2 gap-1 bg-gradient-to-br from-emerald-950 to-teal-950 p-2 text-white">
+        {["React", "Next.js", "Node.js", "PostgreSQL"].map((technology) => (
+          <span
+            key={technology}
+            className="flex items-center justify-center truncate rounded bg-white/10 px-1 text-[8px]"
+          >
+            {technology}
+          </span>
+        ))}
+      </div>
+    );
+  }
+
   if (type === "weather") {
     return (
       <>
@@ -369,7 +410,7 @@ const DesktopContextMenu = ({
             )}
           </div>
 
-          {/* Add Widgets */}
+          {/* Widgets */}
           <div
             className="relative"
             onMouseEnter={() => setActiveSubmenu("widgets")}
@@ -395,7 +436,7 @@ const DesktopContextMenu = ({
                   : "hover:bg-gradient-to-b hover:from-[#1687ff] hover:to-[#0071e3] hover:text-white"
               }`}
             >
-              <span>Add Widgets</span>
+              <span>Widgets</span>
               <svg
                 className="h-3 w-3 text-white/50 group-hover:text-white"
                 viewBox="0 0 24 24"
@@ -421,7 +462,7 @@ const DesktopContextMenu = ({
                   border: "1px solid rgba(255, 255, 255, 0.16)",
                 }}
               >
-                <p className="px-1 pb-2 text-[11px] font-medium text-white/55">Add Widgets</p>
+                <p className="px-1 pb-2 text-[11px] font-medium text-white/55">Widgets</p>
                 <div className="grid grid-cols-2 gap-2">
                   {WIDGET_OPTIONS.map((widget) => {
                     const isActive = activeWidgets.includes(widget.type);

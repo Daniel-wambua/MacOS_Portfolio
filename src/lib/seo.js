@@ -2,11 +2,11 @@ import { TWITTER_URL } from "../constants/env";
 import { absoluteSiteUrl } from "./site-url";
 
 export const OWNER_NAME = "Daniel Wambua";
-export const SITE_NAME = `${OWNER_NAME} | macOS Portfolio`;
+export const SITE_NAME = `${OWNER_NAME} | Cybersecurity Portfolio`;
 export const SITE_DESCRIPTION =
-  "Explore Daniel Wambua's macOS-inspired developer portfolio, featured projects, skills, and interactive desktop apps.";
+  "Daniel Wambua, known as Havoc, is a cybersecurity researcher and software developer. Explore his security projects, technical work, and interactive macOS portfolio.";
 
-const previewImage = absoluteSiteUrl("/og-image/og-image.png");
+const previewImage = absoluteSiteUrl("/og-image/havoc.webp");
 const twitterHandle = new URL(TWITTER_URL).pathname.split("/").filter(Boolean)[0];
 
 export function pageMetadata({ path = "/", title = SITE_NAME, description = SITE_DESCRIPTION }) {
@@ -26,9 +26,9 @@ export function pageMetadata({ path = "/", title = SITE_NAME, description = SITE
       images: [
         {
           url: previewImage,
-          width: 1629,
-          height: 965,
-          alt: "Daniel Wambua's macOS portfolio desktop preview",
+          width: 600,
+          height: 563,
+          alt: "Daniel Wambua, cybersecurity researcher and software developer",
         },
       ],
     },

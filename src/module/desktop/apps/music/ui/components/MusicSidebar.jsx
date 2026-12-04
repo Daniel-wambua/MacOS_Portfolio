@@ -11,7 +11,8 @@ const SECTIONS = [
   {
     label: "Categories",
     items: [
-      { name: "Afrobeats", icon: MusicIcon },
+      { name: "Bongo Flava", icon: MusicIcon },
+      { name: "Reggae Music", icon: MusicIcon },
       { name: "English Music", icon: MusicIcon },
     ],
   },

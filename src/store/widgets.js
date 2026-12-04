@@ -25,6 +25,18 @@ export const WIDGET_OPTIONS = [
     type: "notes",
     label: "Notes",
   },
+  {
+    type: "profile",
+    label: "Profile",
+  },
+  {
+    type: "featured-projects",
+    label: "Featured Projects",
+  },
+  {
+    type: "tech-stack",
+    label: "Tech Stack",
+  },
 ];
 
 const useWidgetsStore = create((set) => ({

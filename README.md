@@ -5,7 +5,7 @@
 
 **Daniel Wambua's interactive portfolio, built as a macOS-inspired desktop.**
 
-[Portfolio](https://portfolio.havocsec.me) · [Blog](https://havocsec.dev)
+[Portfolio](https://macfolio.havocx.me) · [Blog](https://havocsec.dev)
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev/)
@@ -29,6 +29,8 @@
 Explore Daniel's work through project folders, app windows, a dock, and desktop widgets. The interface includes a mobile layout while keeping the feel of a macOS desktop.
 
 ## Video Walkthrough
+
+<!-- Upload the video to GitHub and paste its generated link here. -->
 
 https://github.com/user-attachments/assets/905d6356-7435-469f-bf9e-114680374458
 
@@ -66,25 +68,26 @@ Open [http://localhost:3000](http://localhost:3000). The core desktop runs witho
 
 ## Deploy to Vercel
 
-In Project Settings → Build and Development Settings → Framework Settings, select **Next.js** (not Vite) and leave the Output Directory override off. If this project was previously configured for the Vite version, its default output is `dist`, which is not correct for this app.
+Use the Next.js framework preset and its default output handling. If this Vercel project was previously configured for the Vite version, clear the custom Output Directory override (for example, `dist`) in Project Settings → Build and Development Settings.
 
 ### Configuration
 
 - `GROQ_API_KEY` enables Siri's AI responses. Keep it server-side.
 - `NEXT_PUBLIC_TMDB_API_KEY` enables movie and TV data in the Apple TV app.
-- `NEXT_PUBLIC_JAMENDO_CLIENT_ID` provides music data. Replace the sample ID in `.env.example` with one from your Jamendo developer application.
-- Set `NEXT_PUBLIC_GROQ_TTS_ENABLED=true` to use Groq Orpheus voice (Diana) instead of browser speech. Accept the Orpheus terms first; set this flag and `GROQ_API_KEY` in Vercel's Production environment, then redeploy. Keep the API key server-side.
-- `SITE_URL` sets the preferred public URL for canonical links and the sitemap; set it to `https://portfolio.havocsec.me` in Vercel's Production environment.
+- `NEXT_PUBLIC_JAMENDO_CLIENT_ID` provides music data; `.env.example` includes a public client ID.
+- Set `NEXT_PUBLIC_GROQ_TTS_ENABLED=true` to use Groq's Diana voice instead of browser speech. Accept the Orpheus terms first, then set the flag and `GROQ_API_KEY` in Vercel's Production environment.
+- The production canonical URL, sitemap, and social metadata use `PORTFOLIO_URL` in
+  `src/constants/env.js` (`https://macfolio.havocx.me`). `SITE_URL` is an optional local override.
 
 See [`.env.example`](./.env.example) for the remaining optional settings. Public profile and project links live in [`src/constants/env.js`](./src/constants/env.js).
 
 ### Jamendo setup
 
-1. Sign in to the [Jamendo Developer Portal](https://devportal.jamendo.com/) with your existing Jamendo account.
-2. Create an application and copy its `client_id`.
-3. Set `NEXT_PUBLIC_JAMENDO_CLIENT_ID` in `.env.local` or Vercel's Production environment, then rebuild/redeploy.
+1. Sign in to the [Jamendo Developer Portal](https://devportal.jamendo.com/) and create an application.
+2. Copy its `client_id` into `NEXT_PUBLIC_JAMENDO_CLIENT_ID` in `.env.local` or Vercel's Production environment.
+3. Rebuild or redeploy the portfolio to load music from Jamendo.
 
-The portfolio only uses Jamendo's public music catalog, so it does not need your Jamendo user ID or OAuth login. If another integration needs your numeric user ID, use the [Jamendo users API](https://developer.jamendo.com/v3.0/users) with your client ID and Jamendo username; the response's `results[0].id` is the user ID.
+The music app uses Jamendo's public catalog, so it does not need your Jamendo user ID or an OAuth login. If another integration needs your numeric user ID, look it up through the [Jamendo users API](https://developer.jamendo.com/v3.0/users) using your username and client ID.
 
 ## Useful Commands
 
@@ -93,14 +96,11 @@ npm run dev       # Start the development server
 npm run build     # Build for production
 npm run start     # Run the production build
 npm run lint      # Check the source with ESLint
-npm run check     # Run formatting and lint checks
 ```
 
 ## Credits & Acknowledgments
 
 - macOS interface inspiration from Apple
-- [Kuldeep Rajput](https://github.com/kuldeeprajput-dev) for contributions to the original project’s core architecture
-- [ImgBot](https://imgbot.net/) for optimizing project images
 - [Jamendo](https://www.jamendo.com/) for music data
 - [wttr.in](https://wttr.in/) for weather data
 - [OpenStreetMap](https://www.openstreetmap.org/) and [Nominatim](https://nominatim.org/) for maps and geocoding
@@ -108,6 +108,8 @@ npm run check     # Run formatting and lint checks
 - [Groq](https://groq.com/) for Siri AI
 - [GSAP](https://gsap.com/) for animations
 - [xterm.js](https://xtermjs.org/) for the terminal app
+- [Kuldeep Rajput](https://github.com/kuldeeprajput-dev) for the original project architecture and foundation
+- [ImgBot](https://github.com/marketplace/imgbot) for optimizing project images
 
 ## License
 
