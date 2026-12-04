@@ -17,7 +17,8 @@ const AppleMusicTabs = ({
 }) => {
   const quickSearchTags = [
     "Lofi Beats",
-    "Arijit Singh",
+    "Bongo Flava",
+    "Afrobeats",
     "Taylor Swift",
     "Workout Hits",
     "Gym Bass",
@@ -28,7 +29,7 @@ const AppleMusicTabs = ({
     {
       title: "Heavy Rotation",
       subtitle: "Your daily music digest",
-      query: "Arijit Singh Hits",
+      query: "Afrobeats",
       coverUrl:
         "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=500&auto=format&fit=crop&q=80",
     },
@@ -47,18 +48,19 @@ const AppleMusicTabs = ({
         "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500&auto=format&fit=crop&q=80",
     },
     {
-      title: "Bollywood Hits",
-      subtitle: "Top Hindi songs",
-      query: "Bollywood Hits",
+      title: "Bongo Flava",
+      subtitle: "East African rhythms",
+      query: "Bongo Flava",
       coverUrl:
         "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=500&auto=format&fit=crop&q=80",
     },
   ];
 
   const browseCategories = [
-    { name: "Hindi Hits", query: "New Hindi Songs", icon: <Flame size={16} /> },
+    { name: "Bongo Flava", query: "Bongo Flava", icon: <Flame size={16} /> },
+    { name: "Afrobeats", query: "Afrobeats", icon: <Sparkles size={16} /> },
     { name: "Pop Music", query: "Imagine Dragons", icon: <Sparkles size={16} /> },
-    { name: "Romantic", query: "Arijit Romantic", icon: <Heart size={16} /> },
+    { name: "Afro Soul", query: "Afro Soul", icon: <Heart size={16} /> },
     { name: "Global Chart", query: "Top Global Hits", icon: <Radio size={16} /> },
   ];
 

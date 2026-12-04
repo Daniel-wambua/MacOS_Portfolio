@@ -35,7 +35,7 @@ const Contact = () => {
           <WindowControls target={"contact"} />
           <h2 className="flex-1 text-center text-sm font-bold text-zinc-300">Contact Me</h2>
         </div>
-        <div className="p-6 sm:p-8 space-y-6 flex-1 overflow-y-auto">
+        <div className="p-4 space-y-4 flex-1 overflow-y-auto">
           <ContactCard email={EMAIL} copied={copied} onCopy={handleCopy} />
           <ContactList onSocialClick={setRedirectSocial} />
         </div>

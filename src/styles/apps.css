@@ -3,13 +3,6 @@
     @apply p-1 hover:bg-gray-200 rounded hover:cursor-default;
   }
 
-  #contact {
-    top: 18vh;
-    left: 28vw;
-    width: 380px;
-    height: 500px;
-  }
-
   #calculator {
     top: 15vh;
     left: 60vw;
@@ -153,10 +146,10 @@
   }
 
   #contact {
-    width: min(1100px, 90vw);
-    height: min(680px, 82vh);
-    top: 9vh;
-    left: 5vw;
+    width: min(380px, 90vw);
+    height: min(500px, 82vh);
+    top: max(9vh, calc(50vh - 250px));
+    left: calc(50vw - 190px);
     max-width: none;
     @apply absolute bg-[#171717] shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
 
@@ -165,20 +158,20 @@
     }
 
     h3 {
-      @apply text-xl font-semibold;
+      @apply text-lg font-semibold;
     }
 
     ul {
       li {
-        min-height: 140px;
-        @apply rounded-xl p-4 hover:-translate-y-0.5 hover:scale-105 origin-center transition-all duration-300;
+        min-height: 72px;
+        @apply rounded-xl p-2 hover:-translate-y-0.5 origin-center transition-all duration-200;
 
         a {
           @apply flex h-full flex-col justify-between;
         }
 
         p {
-          @apply font-semibold text-sm text-white;
+          @apply font-semibold text-xs text-white;
         }
       }
     }

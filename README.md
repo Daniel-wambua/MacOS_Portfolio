@@ -1,9 +1,11 @@
 <div align="center">
-  <img src="./public/favicon/apple-touch-icon.png" alt="macOS Portfolio icon" width="80" height="80" />
+  <img src="./public/macbook.png" alt="macOS Portfolio icon" width="80" height="80" />
 
 # macOS Portfolio
 
 **Daniel Wambua's interactive portfolio, built as a macOS-inspired desktop.**
+
+[Portfolio](https://portfolio.havocsec.me) · [Blog](https://havocsec.dev)
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev/)
@@ -27,8 +29,6 @@
 Explore Daniel's work through project folders, app windows, a dock, and desktop widgets. The interface includes a mobile layout while keeping the feel of a macOS desktop.
 
 ## Video Walkthrough
-
-<!-- Upload the video to GitHub and paste its generated link here. -->
 
 https://github.com/user-attachments/assets/905d6356-7435-469f-bf9e-114680374458
 
@@ -55,8 +55,8 @@ https://github.com/user-attachments/assets/905d6356-7435-469f-bf9e-114680374458
 Requires Node.js 20.9 or later.
 
 ```bash
-git clone https://github.com/Derry-hacks/macos-portfolio.git
-cd macos-portfolio
+git clone https://github.com/Daniel-wambua/MacOS_Portfolio.git
+cd MacOS_Portfolio
 npm install
 cp .env.example .env.local
 npm run dev
@@ -72,11 +72,19 @@ In Project Settings → Build and Development Settings → Framework Settings, s
 
 - `GROQ_API_KEY` enables Siri's AI responses. Keep it server-side.
 - `NEXT_PUBLIC_TMDB_API_KEY` enables movie and TV data in the Apple TV app.
-- `NEXT_PUBLIC_JAMENDO_CLIENT_ID` provides music data; `.env.example` includes a public client ID.
+- `NEXT_PUBLIC_JAMENDO_CLIENT_ID` provides music data. Replace the sample ID in `.env.example` with one from your Jamendo developer application.
 - `NEXT_PUBLIC_GROQ_TTS_ENABLED` enables Groq voice output when your Groq account supports it.
-- `SITE_URL` sets the preferred public URL for canonical links and the sitemap in production.
+- `SITE_URL` sets the preferred public URL for canonical links and the sitemap; set it to `https://portfolio.havocsec.me` in Vercel's Production environment.
 
 See [`.env.example`](./.env.example) for the remaining optional settings. Public profile and project links live in [`src/constants/env.js`](./src/constants/env.js).
+
+### Jamendo setup
+
+1. Sign in to the [Jamendo Developer Portal](https://devportal.jamendo.com/) with your existing Jamendo account.
+2. Create an application and copy its `client_id`.
+3. Set `NEXT_PUBLIC_JAMENDO_CLIENT_ID` in `.env.local` or Vercel's Production environment, then rebuild/redeploy.
+
+The portfolio only uses Jamendo's public music catalog, so it does not need your Jamendo user ID or OAuth login. If another integration needs your numeric user ID, use the [Jamendo users API](https://developer.jamendo.com/v3.0/users) with your client ID and Jamendo username; the response's `results[0].id` is the user ID.
 
 ## Useful Commands
 
@@ -85,6 +93,7 @@ npm run dev       # Start the development server
 npm run build     # Build for production
 npm run start     # Run the production build
 npm run lint      # Check the source with ESLint
+npm run check     # Run formatting and lint checks
 ```
 
 ## Credits & Acknowledgments
@@ -106,4 +115,4 @@ This project is available under the [MIT License](./LICENSE).
 
 ## Support & Feedback
 
-If you find this project helpful, please consider giving it a ⭐ star on [GitHub](https://github.com/Derry-hacks/macos-portfolio)!
+If you find this project helpful, please consider giving it a ⭐ star on [GitHub](https://github.com/Daniel-wambua/MacOS_Portfolio)!
