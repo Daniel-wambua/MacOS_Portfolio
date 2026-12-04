@@ -1,4 +1,4 @@
-import { PROJECT_1_URL, PROJECT_2_URL, PROJECT_3_URL, PROJECT_4_URL } from "@constants";
+import { BLOG_URL, PROJECT_1_URL, PROJECT_2_URL, PROJECT_3_URL, PROJECT_4_URL } from "@constants";
 
 export const DEFAULT_BOOKMARKS = [
   {
@@ -42,5 +42,11 @@ export const DEFAULT_BOOKMARKS = [
     title: "OpenStreetMap",
     url: "https://openstreetmap.org",
     img: "/brands/openstreetmap.webp",
+  },
+  {
+    id: 8,
+    title: "Havoc's Blog",
+    url: BLOG_URL,
+    img: "/system/icons/social/blog.svg",
   },
 ];

@@ -655,12 +655,17 @@ const LoginScreen = ({ onLogin, isMobile }) => {
           animation: shake 0.4s ease-in-out;
         }
 
-        @keyframes fadeGreeting {
-          0%, 100% { opacity: 0; }
-          15%, 85% { opacity: 1; }
+        @keyframes drawKaribu {
+          0% { stroke-dashoffset: 1200; fill: transparent; opacity: 0; }
+          10% { opacity: 1; }
+          70% { stroke-dashoffset: 0; fill: transparent; opacity: 1; }
+          85% { stroke-dashoffset: 0; fill: white; opacity: 1; }
+          100% { stroke-dashoffset: 0; fill: white; opacity: 0; }
         }
         .svg-greeting-karibu {
-          animation: fadeGreeting 2.5s ease-in-out forwards;
+          stroke-dasharray: 1200;
+          stroke-dashoffset: 1200;
+          animation: drawKaribu 2.5s ease-in-out forwards;
         }
 
         @keyframes drawSvgPathHello {
@@ -730,7 +735,9 @@ const LoginScreen = ({ onLogin, isMobile }) => {
                     fontSize="120"
                     fontWeight="600"
                     letterSpacing="2"
-                    fill="white"
+                    fill="transparent"
+                    stroke="white"
+                    strokeWidth="1.5"
                     className="svg-greeting-karibu"
                   >
                     Karibu

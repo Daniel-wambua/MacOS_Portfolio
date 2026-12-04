@@ -1,4 +1,11 @@
-import { EMAIL, GITHUB_PROFILE, GUNS_LOL_URL, LINKEDIN_URL, TWITTER_URL } from "@constants/env";
+import {
+  BLOG_URL,
+  EMAIL,
+  GITHUB_PROFILE,
+  GUNS_LOL_URL,
+  LINKEDIN_URL,
+  TWITTER_URL,
+} from "@constants/env";
 
 const projects = [
   {
@@ -133,6 +140,14 @@ export default function VSCodePreviewPage() {
             rel="noreferrer"
           >
             Guns.lol
+          </a>
+          <a
+            className="text-zinc-400 hover:text-white"
+            href={BLOG_URL}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Blog
           </a>
         </nav>
       </footer>
