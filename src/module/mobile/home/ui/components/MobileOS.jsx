@@ -17,7 +17,6 @@ const MobileOS = () => {
   const [settings, setSettings] = useState({
     wifi: true,
     bluetooth: true,
-    darkMode: false,
     lowPower: false,
     flashlight: false,
     airplane: false,

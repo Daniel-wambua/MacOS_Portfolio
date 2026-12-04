@@ -46,6 +46,7 @@ const useWindowsStore = create(
       bluetooth: true,
       airdrop: false,
       darkMode: true,
+      appearanceMode: "dark",
       focusMode: false,
       brightness: 100,
       soundLevel: 45,

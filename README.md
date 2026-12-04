@@ -99,6 +99,8 @@ npm run check     # Run formatting and lint checks
 ## Credits & Acknowledgments
 
 - macOS interface inspiration from Apple
+- [Kuldeep Rajput](https://github.com/kuldeeprajput-dev) for contributions to the original project’s core architecture
+- [ImgBot](https://imgbot.net/) for optimizing project images
 - [Jamendo](https://www.jamendo.com/) for music data
 - [wttr.in](https://wttr.in/) for weather data
 - [OpenStreetMap](https://www.openstreetmap.org/) and [Nominatim](https://nominatim.org/) for maps and geocoding
