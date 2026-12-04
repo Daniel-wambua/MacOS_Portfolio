@@ -12,7 +12,7 @@ const SECTIONS = [
   {
     label: "Categories",
     items: [
-      { name: "Hindi Music", icon: MusicIcon },
+      { name: "Afrobeats", icon: MusicIcon },
       { name: "English Music", icon: MusicIcon },
     ],
   },

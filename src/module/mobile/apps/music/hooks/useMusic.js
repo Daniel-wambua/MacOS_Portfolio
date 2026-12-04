@@ -91,7 +91,7 @@ const useMusic = () => {
             case "Listen Now":
               params += `&tags=lofi&order=popularity_total_desc`;
               break;
-            case "Hindi Music":
+            case "Afrobeats":
               params += `&search=afrobeat&order=popularity_total_desc`;
               break;
             case "English Music":

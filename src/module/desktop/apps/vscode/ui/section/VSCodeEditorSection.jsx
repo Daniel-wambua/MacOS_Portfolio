@@ -1,6 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Globe, RefreshCw, X } from "lucide-react";
-import { PORTFOLIO_ALT_URL } from "@constants";
 import VSCodeTabs from "../components/VSCodeTabs";
 import VSCodeEditor from "../components/VSCodeEditor";
 import VSCodeTerminalSection from "./VSCodeTerminalSection";
@@ -29,6 +28,11 @@ const VSCodeEditorSection = ({
   setTerminalHeight,
 }) => {
   const [reloadKey, setReloadKey] = useState(0);
+  const [previewUrl, setPreviewUrl] = useState("/vscode-preview");
+
+  useEffect(() => {
+    setPreviewUrl(`${window.location.origin}/vscode-preview`);
+  }, []);
 
   const handleReload = () => {
     setReloadKey((prev) => prev + 1);
@@ -135,7 +139,7 @@ const VSCodeEditorSection = ({
               <div className="flex items-center gap-2">
                 <Globe size={13} className="text-[#007acc]" />
                 <span className="text-[11px] font-bold text-[#333333] tracking-wide">
-                  Live Preview: localhost:3000
+                  Live Preview: Current Site
                 </span>
                 <span className="flex items-center gap-1 text-[9px] bg-green-50 text-green-600 px-1.5 py-0.5 rounded border border-green-200 font-bold uppercase tracking-wider scale-95">
                   <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
@@ -163,11 +167,11 @@ const VSCodeEditorSection = ({
             {/* Address Bar */}
             <div className="h-[28px] bg-white border-b border-[#e5e5e5] px-3 flex items-center gap-2 shrink-0 select-none">
               <div className="flex-1 bg-[#f3f3f3] rounded border border-[#e5e5e5] px-2.5 py-0.5 text-[10px] text-[#616161] font-mono select-all flex items-center justify-between">
-                <span>http://localhost:3000/</span>
+                <span>{previewUrl}</span>
                 <a
-                  href={PORTFOLIO_ALT_URL}
+                  href={previewUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="text-[#007acc] hover:underline"
                 >
                   Open External
@@ -179,7 +183,7 @@ const VSCodeEditorSection = ({
             <div className="flex-1 bg-white relative">
               <iframe
                 key={reloadKey}
-                src={PORTFOLIO_ALT_URL}
+                src={previewUrl}
                 title="Portfolio Live Preview"
                 className="w-full h-full border-none"
                 style={{ background: "#ffffff" }}
