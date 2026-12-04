@@ -66,7 +66,7 @@ Open [http://localhost:3000](http://localhost:3000). The core desktop runs witho
 
 ## Deploy to Vercel
 
-Use the Next.js framework preset and its default output handling. If this Vercel project was previously configured for the Vite version, clear the custom Output Directory override (for example, `dist`) in Project Settings → Build and Development Settings.
+In Project Settings → Build and Development Settings → Framework Settings, select **Next.js** (not Vite) and leave the Output Directory override off. If this project was previously configured for the Vite version, its default output is `dist`, which is not correct for this app.
 
 ### Configuration
 
