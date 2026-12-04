@@ -505,7 +505,7 @@ const Notch = () => {
       setSiriResponse(systemResponse);
       messagesRef.current.push({ role: "assistant", content: systemResponse });
       setSiriStatus("SPEAKING");
-      speakText(systemResponse, systemCommand.listenAfter);
+      speakText(systemCommand.speechResponse || systemResponse, systemCommand.listenAfter);
       return;
     }
 

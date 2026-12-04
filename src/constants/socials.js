@@ -19,7 +19,7 @@ export const socials = [
   {
     id: 2,
     text: "Portfolio",
-    icon: "/system/icons/social/atom.svg",
+    icon: "/system/icons/social/portfolio.svg",
     bg: "#4bcb63",
     link: PORTFOLIO_URL,
     img: "/apps/portfolio.webp",

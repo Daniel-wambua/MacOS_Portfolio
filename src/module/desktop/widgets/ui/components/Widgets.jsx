@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import useWindowsStore from "@store/window";
 import useWidgetsStore from "@store/widgets";
 import useTimeStore from "@store/time";
+import { projects, techStack } from "@constants";
 import AnalogClockFace from "./AnalogClockFace";
 import WEATHER_DATA from "@module/desktop/apps/weather/data/weatherData";
 import { useGSAP } from "@gsap/react";
@@ -203,6 +204,101 @@ const NotesWidget = () => {
   );
 };
 
+const ProfileWidget = () => {
+  const openWindow = useWindowsStore((state) => state.openWindow);
+
+  return (
+    <div className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-slate-950/85 via-blue-950/75 to-indigo-950/80 p-4 text-white shadow-xl backdrop-blur-xl">
+      <div className="flex items-center gap-3">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-sky-300 to-blue-600 text-sm font-bold text-white shadow-lg ring-2 ring-white/20">
+          DW
+        </div>
+        <div className="min-w-0">
+          <div className="truncate text-sm font-semibold">Daniel Wambua</div>
+          <div className="mt-0.5 text-[11px] text-white/65">Havoc · Security & software</div>
+        </div>
+      </div>
+      <p className="my-3 line-clamp-3 text-xs leading-relaxed text-white/75">
+        Building security-focused tools and thoughtful web experiences.
+      </p>
+      <button
+        type="button"
+        onClick={() => openWindow("contact")}
+        className="w-fit rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-white/20"
+      >
+        Contact Daniel
+      </button>
+    </div>
+  );
+};
+
+const FeaturedProjectsWidget = () => {
+  const openWindow = useWindowsStore((state) => state.openWindow);
+  const featuredProjects = projects.slice(0, 3);
+
+  return (
+    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-violet-950/85 via-fuchsia-950/65 to-slate-950/85 p-4 text-white shadow-xl backdrop-blur-xl">
+      <div className="mb-3 flex items-center justify-between">
+        <div>
+          <div className="text-sm font-semibold">Featured work</div>
+          <div className="mt-0.5 text-[10px] text-white/55">Selected projects</div>
+        </div>
+        <span aria-hidden="true" className="text-xl text-fuchsia-200">
+          ✦
+        </span>
+      </div>
+      <div className="grid min-h-0 flex-1 grid-rows-3 gap-2">
+        {featuredProjects.map((project, index) => (
+          <button
+            key={project.id}
+            type="button"
+            aria-label={`Open ${project.title}`}
+            onClick={() => openWindow("safari", { url: project.link })}
+            className="flex min-h-0 items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] px-3 text-left transition hover:bg-white/[0.14]"
+          >
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-fuchsia-300/30 to-blue-400/20 text-xs font-bold text-fuchsia-100">
+              0{index + 1}
+            </span>
+            <span className="min-w-0 truncate text-xs font-medium">{project.title}</span>
+            <span aria-hidden="true" className="ml-auto text-xs text-white/45">
+              ↗
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const TechStackWidget = () => (
+  <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-emerald-950/85 via-teal-950/70 to-slate-950/85 p-4 text-white shadow-xl backdrop-blur-xl">
+    <div className="mb-3 flex items-center justify-between">
+      <div>
+        <div className="text-sm font-semibold">Tech stack</div>
+        <div className="mt-0.5 text-[10px] text-white/55">Tools behind the work</div>
+      </div>
+      <span aria-hidden="true" className="font-mono text-lg text-emerald-200">
+        {"</>"}
+      </span>
+    </div>
+    <div className="grid min-h-0 flex-1 grid-cols-2 gap-2">
+      {techStack.slice(0, 4).map((group) => (
+        <div
+          key={group.category}
+          className="min-w-0 rounded-xl border border-white/10 bg-white/[0.06] px-2.5 py-2"
+        >
+          <div className="truncate text-[10px] font-semibold text-emerald-100">
+            {group.category}
+          </div>
+          <div className="mt-1 line-clamp-2 text-[10px] leading-relaxed text-white/65">
+            {group.items.slice(0, 3).join(" · ")}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
 const WIDGET_SIZES = {
   "clock-calendar": { width: 264, height: 310 },
   clock: { width: 190, height: 130 },
@@ -210,6 +306,9 @@ const WIDGET_SIZES = {
   weather: { width: 220, height: 170 },
   battery: { width: 190, height: 130 },
   notes: { width: 220, height: 150 },
+  profile: { width: 250, height: 190 },
+  "featured-projects": { width: 250, height: 220 },
+  "tech-stack": { width: 250, height: 210 },
 };
 
 const WIDGET_SIZE_OPTIONS = {
@@ -242,6 +341,21 @@ const WIDGET_SIZE_OPTIONS = {
     medium: { width: 220, height: 150 },
     large: { width: 280, height: 200 },
   },
+  profile: {
+    small: { width: 210, height: 160 },
+    medium: { width: 250, height: 190 },
+    large: { width: 300, height: 220 },
+  },
+  "featured-projects": {
+    small: { width: 220, height: 190 },
+    medium: { width: 250, height: 220 },
+    large: { width: 300, height: 250 },
+  },
+  "tech-stack": {
+    small: { width: 220, height: 180 },
+    medium: { width: 250, height: 210 },
+    large: { width: 300, height: 240 },
+  },
 };
 
 const WIDGET_LABELS = {
@@ -251,12 +365,16 @@ const WIDGET_LABELS = {
   weather: "Weather",
   battery: "Battery",
   notes: "Notes",
+  profile: "Profile",
+  "featured-projects": "Featured Projects",
+  "tech-stack": "Tech Stack",
 };
 
 const WIDGET_LINKS = {
   "clock-calendar": { label: "Open Calendar", app: "calendar" },
   weather: { label: "Open Weather", app: "weather" },
   notes: { label: "Open Notes", app: "notes" },
+  profile: { label: "Open Contacts", app: "contact" },
 };
 
 const WidgetContextMenu = ({ menu, onClose, onRemove, onResize, onOpen, size }) => {
@@ -364,6 +482,9 @@ const WIDGET_COMPONENTS = {
   weather: WeatherWidget,
   battery: BatteryWidget,
   notes: NotesWidget,
+  profile: ProfileWidget,
+  "featured-projects": FeaturedProjectsWidget,
+  "tech-stack": TechStackWidget,
 };
 
 const DesktopWidgets = () => {

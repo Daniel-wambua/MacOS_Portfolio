@@ -13,6 +13,7 @@ import {
   LINKEDIN_URL,
   TWITTER_URL,
   PORTFOLIO_URL,
+  BLOG_URL,
 } from "@constants";
 
 const OWNER_NAME = "Daniel Wambua";
@@ -29,6 +30,7 @@ const FALLBACK_SOCIAL_LINKS = {
   linkedin: LINKEDIN_URL,
   twitter: TWITTER_URL,
   portfolio: PORTFOLIO_URL,
+  blog: BLOG_URL,
 };
 
 const PROJECT_META = {
@@ -115,6 +117,7 @@ const getPercentValue = (query) => {
 const makeResult = (response, options = {}) => ({
   response,
   listenAfter: Boolean(options.listenAfter),
+  speechResponse: options.speechResponse,
 });
 
 const getProjectFolders = () => locations.work?.children ?? [];
@@ -155,6 +158,16 @@ const getProjectByQuery = (query) =>
 const getProjectSummary = (project) => {
   const firstSentence = project.description.split(/(?<=[.!?])\s+/)[0] || project.description;
   return `${project.title}: ${firstSentence}`;
+};
+
+const getProfileSummary = () => {
+  const projectDetails = getProjectRecords().map(getProjectSummary).join(" ");
+  const skillDetails = techStack
+    .flatMap((group) => group.items)
+    .slice(0, 12)
+    .join(", ");
+
+  return `${OWNER_NAME}, known online as Havoc and Richie Havoc, is a cybersecurity researcher and software developer. He builds security-focused tools and interactive web applications with JavaScript, React, and Next.js. His featured work includes ${projectDetails} His listed technical skills include ${skillDetails}. The portfolio documents his projects and skills but does not publish a detailed employment history.`;
 };
 
 const openWindowSafely = (actions, id, data) => {
@@ -222,6 +235,9 @@ const getSocialByQuery = (query) => {
         socials.find((item) => item.text.toLowerCase().includes("portfolio"))?.link ||
         FALLBACK_SOCIAL_LINKS.portfolio,
     };
+  }
+  if (containsTerm(query, "blog")) {
+    return { name: "blog", url: FALLBACK_SOCIAL_LINKS.blog };
   }
   return null;
 };
@@ -296,6 +312,14 @@ const handleSettingsCommand = (query, actions) => {
   const hasSwitchIntent =
     switchIntent !== null || containsTerm(query, "toggle") || containsTerm(query, "switch");
 
+  if (hasAny(query, ["auto appearance", "automatic appearance", "auto theme", "automatic theme"])) {
+    return setSetting(
+      "appearanceMode",
+      "auto",
+      "Automatic appearance is on. I'll follow your device setting.",
+    );
+  }
+
   if (containsTerm(query, "brightness")) {
     const currentBrightness = actions.systemSettings?.brightness ?? 100;
     let nextBrightness = getPercentValue(query);
@@ -335,12 +359,12 @@ const handleSettingsCommand = (query, actions) => {
     return setSetting(
       "appearanceMode",
       next ? "dark" : "light",
-      `Dark mode turned ${next ? "on" : "off"}.`,
+      `${next ? "Dark" : "Light"} appearance is on.`,
     );
   }
 
   if (containsTerm(query, "light mode") || containsTerm(query, "light theme")) {
-    return setSetting("appearanceMode", "light", "Light mode is on.");
+    return setSetting("appearanceMode", "light", "Light appearance is on.");
   }
 
   if (hasSwitchIntent && (containsTerm(query, "focus") || containsTerm(query, "do not disturb"))) {
@@ -395,7 +419,7 @@ const handleProjectCommand = (query, actions) => {
       ])
     ) {
       openFinderLocation(actions, locations.work);
-      return makeResult("Opening the Projects folder in Finder.");
+      return makeResult("Opening the Projects folder in Finder.", { listenAfter: true });
     }
 
     if (hasAny(query, ["list projects", "what projects", "which projects", "all projects"])) {
@@ -410,19 +434,19 @@ const handleProjectCommand = (query, actions) => {
 
   if (hasAny(query, ["github", "repo", "repository", "source code", "codebase"])) {
     openUrl(actions, project.github);
-    return makeResult(`Opening the GitHub repository for ${project.title}.`);
+    return makeResult(`Opening the GitHub repository for ${project.title}.`, { listenAfter: true });
   }
 
   if (hasAny(query, ["folder", "files", "finder"])) {
     openFinderLocation(actions, project.folder ?? locations.work);
-    return makeResult(`Opening the ${project.title} project folder.`);
+    return makeResult(`Opening the ${project.title} project folder.`, { listenAfter: true });
   }
 
   if (hasAny(query, ["screenshot", "image", "preview", "picture", "photo"])) {
     const imageFile = findProjectFile(project, "img");
     if (imageFile) {
       actions.openWindow?.("imgfile", imageFile);
-      return makeResult(`Opening the ${project.title} preview image.`);
+      return makeResult(`Opening the ${project.title} preview image.`, { listenAfter: true });
     }
   }
 
@@ -430,7 +454,7 @@ const handleProjectCommand = (query, actions) => {
     const textFile = findProjectFile(project, "txt");
     if (textFile) {
       actions.openWindow?.("txtfile", textFile);
-      return makeResult(`Opening the ${project.title} project brief.`);
+      return makeResult(`Opening the ${project.title} project brief.`, { listenAfter: true });
     }
   }
 
@@ -440,7 +464,7 @@ const handleProjectCommand = (query, actions) => {
 
   if (hasAny(query, [...OPEN_INTENTS, "live", "demo", "website", "site", "app"])) {
     openUrl(actions, project.link);
-    return makeResult(`Opening ${project.title} in Safari.`);
+    return makeResult(`Opening ${project.title} in Safari.`, { listenAfter: true });
   }
 
   return makeResult(getProjectSummary(project), { listenAfter: true });
@@ -465,10 +489,7 @@ const handleLocationCommand = (query, actions) => {
     hasAny(query, ["tell me about me", "tell about me", "about me", "say about me"]) &&
     !hasAny(query, OPEN_INTENTS)
   ) {
-    return makeResult(
-      `On this portfolio, About Me introduces ${OWNER_NAME}. He builds interactive web experiences with JavaScript, React, and Next.js.`,
-      { listenAfter: true },
-    );
+    return makeResult(getProfileSummary(), { listenAfter: true });
   }
 
   // Informational queries about Daniel
@@ -477,9 +498,14 @@ const handleLocationCommand = (query, actions) => {
       "tell me about daniel",
       "tell me about wambua",
       "tell me about daniel wambua",
+      "tell me about richie",
       "who is daniel",
       "who is wambua",
       "who is havoc",
+      "who is richie",
+      "hiring manager",
+      "professional summary",
+      "career summary",
       "say about daniel",
       "say about wambua",
       "say about havoc",
@@ -487,16 +513,15 @@ const handleLocationCommand = (query, actions) => {
     query === "daniel" ||
     query === "wambua" ||
     query === "havoc" ||
+    query === "richie" ||
     query === "daniel wambua" ||
     ((containsTerm(query, "daniel") ||
       containsTerm(query, "wambua") ||
-      containsTerm(query, "havoc")) &&
+      containsTerm(query, "havoc") ||
+      containsTerm(query, "richie")) &&
       !hasAny(query, OPEN_INTENTS))
   ) {
-    return makeResult(
-      `${OWNER_NAME} (also known as Havoc) is a cybersecurity researcher and software developer who builds security tools and interactive web experiences.`,
-      { listenAfter: true },
-    );
+    return makeResult(getProfileSummary(), { listenAfter: true });
   }
 
   // Open queries for the About Me section
@@ -513,20 +538,42 @@ const handleLocationCommand = (query, actions) => {
     ])
   ) {
     openFinderLocation(actions, locations.about);
-    return makeResult("Opening the About Me folder.");
+    return makeResult("Opening the About Me folder.", { listenAfter: true });
   }
 
   if (hasAny(query, ["resume folder", "cv folder"])) {
     openFinderLocation(actions, locations.resume);
-    return makeResult("Opening the Resume folder.");
+    return makeResult("Opening the Resume folder.", { listenAfter: true });
   }
 
   if (hasAny(query, ["trash", "archive"])) {
     openFinderLocation(actions, locations.trash);
-    return makeResult("Opening Archive.");
+    return makeResult("Opening Archive.", { listenAfter: true });
   }
 
   return null;
+};
+
+const handleContactCommand = (query, actions) => {
+  const asksForContact = hasAny(query, [
+    "contact",
+    "email",
+    "reach",
+    "get in touch",
+    "hire",
+    "collaborate",
+  ]);
+  if (!asksForContact) return null;
+
+  actions.openWindow?.("contact");
+  const spokenEmail = EMAIL.replace("@", " at ").replace(/\./g, " dot ");
+  return makeResult(
+    `I opened Contacts. Daniel's email is ${EMAIL}. His social links are available in the Contact window.`,
+    {
+      listenAfter: true,
+      speechResponse: `I opened Contacts. Daniel's email is ${spokenEmail}. His social links are available in the Contact window.`,
+    },
+  );
 };
 
 const handleWindowCommand = (query, actions) => {
@@ -566,9 +613,11 @@ const handleWindowCommand = (query, actions) => {
   if (hasAny(query, OPEN_INTENTS)) {
     const openedId = openWindowSafely(actions, app.id);
     if (app.id === "chrome" && openedId === "safari") {
-      return makeResult("Google Chrome is not available, so I opened Safari instead.");
+      return makeResult("Google Chrome is not available, so I opened Safari instead.", {
+        listenAfter: true,
+      });
     }
-    return makeResult(`Opening ${app.name}.`);
+    return makeResult(`Opening ${app.name}.`, { listenAfter: true });
   }
 
   return null;
@@ -578,13 +627,13 @@ const handleSocialCommand = (query, actions) => {
   const social = getSocialByQuery(query);
   if (!social || !hasAny(query, OPEN_INTENTS)) return null;
   openUrl(actions, social.url);
-  return makeResult(`Opening ${social.name} in Safari.`);
+  return makeResult(`Opening ${social.name} in Safari.`, { listenAfter: true });
 };
 
 const handleUtilityQuestion = (query) => {
   if (hasAny(query, ["what can you do", "help me", "siri help", "commands"])) {
     return makeResult(
-      "I can open apps, show project folders, launch live demos, open GitHub or LinkedIn, control music, adjust system settings, manage windows, and answer questions about this portfolio.",
+      "I can open apps, show project folders, launch live demos, open GitHub, LinkedIn, or Daniel's blog, control music, adjust system settings, manage windows, and answer questions about this portfolio.",
       { listenAfter: true },
     );
   }
@@ -618,7 +667,7 @@ const handleWebCommand = (query, rawText, actions) => {
   const urlMatch = rawText.match(/https?:\/\/[^\s]+/i);
   if (urlMatch && hasAny(query, OPEN_INTENTS)) {
     openUrl(actions, urlMatch[0]);
-    return makeResult("Opening that link in Safari.");
+    return makeResult("Opening that link in Safari.", { listenAfter: true });
   }
 
   if (hasAny(query, ["search for", "google", "look up"])) {
@@ -627,7 +676,7 @@ const handleWebCommand = (query, rawText, actions) => {
       .trim();
     if (searchText) {
       openUrl(actions, `https://www.google.com/search?q=${encodeURIComponent(searchText)}`);
-      return makeResult(`Searching the web for ${searchText}.`);
+      return makeResult(`Searching the web for ${searchText}.`, { listenAfter: true });
     }
   }
 
@@ -648,6 +697,7 @@ export const executeSiriCommand = (text, actions = {}) => {
     handleMusicCommand(query, actions) ||
     handleSettingsCommand(query, actions) ||
     handleProjectCommand(query, actions) ||
+    handleContactCommand(query, actions) ||
     handleLocationCommand(query, actions) ||
     handleSocialCommand(query, actions) ||
     handleWindowCommand(query, actions) ||
@@ -658,7 +708,9 @@ export const executeSiriCommand = (text, actions = {}) => {
 export const getSiriSystemPrompt = (query = "") => {
   const question = normalizeText(query);
   const isPortfolioQuestion =
-    /project|portfolio|work|build|create|daniel|wambua|havoc|developer/.test(question);
+    /project|portfolio|work|build|create|daniel|wambua|havoc|richie|developer|hire|career|experience/.test(
+      question,
+    );
   const projects = isPortfolioQuestion
     ? getProjectRecords()
     : getProjectRecords().filter((project) =>
@@ -670,12 +722,18 @@ export const getSiriSystemPrompt = (query = "") => {
         `${project.title}: ${project.description.split(/(?<=[.!?])\s+/)[0].slice(0, 120)}`,
     )
     .join("; ");
-  const skillDetails = /skill|stack|technology|technologies|expertise/.test(question)
+  const skillDetails = /skill|stack|technology|technologies|expertise|hire|hiring/.test(question)
     ? techStack.map((group) => `${group.category}: ${group.items.join(", ")}`).join("; ")
     : "";
   const contactDetails = /contact|email|reach|hire|collaborat/.test(question)
     ? ` Visitors can contact Daniel at ${EMAIL}.`
     : "";
+  const blogDetails = /blog|portfolio|daniel|havoc|richie/.test(question)
+    ? ` His blog is available at ${BLOG_URL}.`
+    : "";
+  const profileDetails = isPortfolioQuestion
+    ? ` ${getProjectRecords().length} featured projects are documented in the portfolio.`
+    : "";
 
-  return `You are ${OWNER_NAME}'s portfolio assistant for site visitors. You are not Daniel, and the visitor is not assumed to be Daniel. Speak about his work in third person. Answer visitors naturally in English, usually in one or two short sentences. For claims about Daniel, use only the portfolio facts provided here; say when a detail is unknown. You may answer general questions too. Never claim to control the visitor's real device or to have completed an action. Local app commands are handled separately. Daniel is a cybersecurity researcher and software developer who builds web apps with JavaScript, React, and Next.js.${projectDetails ? ` His projects: ${projectDetails}.` : ""}${skillDetails ? ` His skills: ${skillDetails}.` : ""}${contactDetails}`;
+  return `You are ${OWNER_NAME}'s portfolio assistant for site visitors. You are not Daniel, and the visitor is not assumed to be Daniel. Daniel is also known as Havoc and Richie Havoc. Speak about his work in third person. Answer visitors naturally in English, usually in one or two short sentences. For claims about Daniel, use only the portfolio facts provided here; say when a detail is unknown, including employment history not shown here. You may answer general questions too. Never claim to control the visitor's real device or to have completed an action. Local app commands are handled separately. Daniel is a cybersecurity researcher and software developer who builds web applications and security tools with JavaScript, React, and Next.js.${profileDetails}${projectDetails ? ` His projects: ${projectDetails}.` : ""}${skillDetails ? ` His skills: ${skillDetails}.` : ""}${contactDetails}${blogDetails}`;
 };

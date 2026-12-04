@@ -1,7 +1,12 @@
+import { PORTFOLIO_URL } from "@constants/env";
+
 const configuredSiteUrl = process.env.SITE_URL?.trim();
-const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
-const candidate =
-  configuredSiteUrl || (vercelHost ? `https://${vercelHost}` : "http://localhost:3000");
+const previewHost = process.env.VERCEL_ENV === "preview" ? process.env.VERCEL_URL : undefined;
+const candidate = previewHost
+  ? `https://${previewHost}`
+  : process.env.NODE_ENV === "production"
+    ? PORTFOLIO_URL
+    : configuredSiteUrl || "http://localhost:3000";
 
 let parsedUrl;
 

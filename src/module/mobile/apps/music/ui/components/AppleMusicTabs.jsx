@@ -18,7 +18,6 @@ const AppleMusicTabs = ({
   const quickSearchTags = [
     "Lofi Beats",
     "Bongo Flava",
-    "Afrobeats",
     "Taylor Swift",
     "Workout Hits",
     "Gym Bass",
@@ -29,7 +28,7 @@ const AppleMusicTabs = ({
     {
       title: "Heavy Rotation",
       subtitle: "Your daily music digest",
-      query: "Afrobeats",
+      query: "Bongo Flava",
       coverUrl:
         "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=500&auto=format&fit=crop&q=80",
     },
@@ -48,9 +47,9 @@ const AppleMusicTabs = ({
         "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500&auto=format&fit=crop&q=80",
     },
     {
-      title: "Bongo Flava",
-      subtitle: "East African rhythms",
-      query: "Bongo Flava",
+      title: "Reggae Classics",
+      subtitle: "Roots, rhythm and island grooves",
+      query: "Reggae",
       coverUrl:
         "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=500&auto=format&fit=crop&q=80",
     },
@@ -58,9 +57,9 @@ const AppleMusicTabs = ({
 
   const browseCategories = [
     { name: "Bongo Flava", query: "Bongo Flava", icon: <Flame size={16} /> },
-    { name: "Afrobeats", query: "Afrobeats", icon: <Sparkles size={16} /> },
+    { name: "Reggae Music", query: "Reggae", icon: <Music4 size={16} /> },
     { name: "Pop Music", query: "Imagine Dragons", icon: <Sparkles size={16} /> },
-    { name: "Afro Soul", query: "Afro Soul", icon: <Heart size={16} /> },
+    { name: "Romantic", query: "Romantic Soul", icon: <Heart size={16} /> },
     { name: "Global Chart", query: "Top Global Hits", icon: <Radio size={16} /> },
   ];
 

@@ -1,9 +1,9 @@
 import "../styles/index.css";
-import { EMAIL, GITHUB_PROFILE, LINKEDIN_URL, TWITTER_URL } from "@constants/env";
+import { BLOG_URL, EMAIL, GITHUB_PROFILE, LINKEDIN_URL, TWITTER_URL } from "@constants/env";
 import { OWNER_NAME, SITE_DESCRIPTION, SITE_NAME, pageMetadata } from "../lib/seo";
 import { absoluteSiteUrl, isPreviewDeployment, siteUrl } from "../lib/site-url";
 
-const sameAs = [GITHUB_PROFILE, LINKEDIN_URL, TWITTER_URL].filter(Boolean);
+const sameAs = [GITHUB_PROFILE, LINKEDIN_URL, TWITTER_URL, BLOG_URL].filter(Boolean);
 const jsonLd = [
   {
     "@context": "https://schema.org",
@@ -17,12 +17,36 @@ const jsonLd = [
   },
   {
     "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": absoluteSiteUrl("/#webpage"),
+    url: siteUrl,
+    name: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    inLanguage: "en",
+    isPartOf: { "@id": absoluteSiteUrl("/#website") },
+    about: { "@id": absoluteSiteUrl("/#person") },
+  },
+  {
+    "@context": "https://schema.org",
     "@type": "Person",
     "@id": absoluteSiteUrl("/#person"),
     name: OWNER_NAME,
+    alternateName: ["Havoc", "Richie Havoc"],
+    description:
+      "Cybersecurity researcher and software developer focused on security research and building practical software.",
     url: siteUrl,
     email: `mailto:${EMAIL}`,
-    jobTitle: "Full Stack Developer",
+    jobTitle: "Cybersecurity Researcher and Software Developer",
+    knowsAbout: [
+      "Cybersecurity research",
+      "Security tools",
+      "Web application development",
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+    ],
     sameAs,
   },
 ];

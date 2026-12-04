@@ -1,11 +1,4 @@
-import {
-  BLOG_URL,
-  EMAIL,
-  GITHUB_PROFILE,
-  GUNS_LOL_URL,
-  LINKEDIN_URL,
-  TWITTER_URL,
-} from "@constants/env";
+import { GUNS_LOL_URL, LINKEDIN_URL, TWITTER_URL } from "@constants/env";
 
 export const INITIAL_FILES = {
   "src/App.jsx": `import React from 'react';
@@ -15,29 +8,30 @@ import AboutMe from './components/AboutMe';
 
 export default function Portfolio() {
   return (
-    <div className="min-h-screen bg-[#0b1020] text-slate-100 font-sans selection:bg-cyan-300/30">
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0b1020]/85 px-6 py-4 backdrop-blur-xl sm:px-10">
-        <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <a href="#home" className="flex items-center gap-2.5 font-bold tracking-tight text-white">
-            <span className="grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-cyan-300 to-blue-500 text-xs font-black text-[#0b1020]">H</span>
-            <span>HAVOC<span className="text-cyan-300">.DEV</span></span>
-          </a>
-          <nav className="flex gap-5 text-xs font-semibold text-slate-400 sm:gap-8">
-            <a href="#work" className="transition-colors hover:text-white">Work</a>
-            <a href="#about" className="transition-colors hover:text-white">About</a>
-            <a href="#contact" className="transition-colors hover:text-white">Contact</a>
-          </nav>
+    <div className="portfolio min-h-screen bg-[#0a0a0a] text-zinc-100 font-sans selection:bg-blue-500/30">
+      {/* Navigation Header */}
+      <header className="sticky top-0 z-50 w-full py-4 border-b border-zinc-900 bg-[#0a0a0a]/80 backdrop-blur-md px-8 flex justify-between items-center">
+        <div className="flex items-center gap-2">
+          <span className="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse" />
+          <span className="font-bold text-sm tracking-tight text-white uppercase">Daniel Wambua</span>
         </div>
+        <nav className="flex gap-6 text-xs font-semibold text-zinc-400">
+          <a href="#projects" className="hover:text-white transition-colors">Projects</a>
+          <a href="#about" className="hover:text-white transition-colors">About</a>
+          <a href="#contact" className="hover:text-white transition-colors">Collaborate</a>
+        </nav>
       </header>
 
-      <main id="home" className="mx-auto max-w-6xl space-y-20 px-6 py-14 sm:px-10 sm:py-20">
+      {/* Main Body */}
+      <main className="max-w-5xl mx-auto px-6 py-12 space-y-24">
         <Hero />
         <Projects />
         <AboutMe />
       </main>
 
-      <footer className="border-t border-white/10 px-6 py-7 text-center text-xs text-slate-500">
-        <p>© Daniel Wambua · Built with care in Kenya.</p>
+      {/* Footer */}
+      <footer className="py-8 border-t border-zinc-900 text-center text-xs text-zinc-500">
+        <p>© 2026 Daniel Wambua. Built with Next.js, React & Tailwind CSS.</p>
       </footer>
     </div>
   );
@@ -46,44 +40,31 @@ export default function Portfolio() {
 
 export default function Hero() {
   return (
-    <section className="grid items-center gap-10 py-8 lg:grid-cols-[1.4fr_0.6fr] lg:gap-16">
-      <div className="space-y-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-200">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
-          Security-minded software engineer
-        </div>
-        <h1 className="max-w-3xl text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-6xl">
-          Thoughtful software for a more <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-violet-300 bg-clip-text text-transparent">secure world.</span>
-        </h1>
-        <p className="max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
-          I&apos;m Daniel Wambua, also known as Havoc. I turn complex ideas into useful security tools and polished digital experiences.
-        </p>
-        <div className="flex flex-wrap gap-3 pt-1">
-          <a href="#work" className="rounded-xl bg-cyan-300 px-5 py-3 text-xs font-extrabold text-[#0b1020] shadow-lg shadow-cyan-950/30 transition-transform hover:-translate-y-0.5">
-            Explore selected work
-          </a>
-          <a href="mailto:${EMAIL}" className="rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-white/10">
-            Get in touch
-          </a>
-        </div>
+    <section className="py-12 space-y-6">
+      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold uppercase tracking-wider">
+        🚀 Software Engineer
       </div>
-      <aside className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#172742] via-[#111a2e] to-[#17162e] p-6 shadow-2xl shadow-black/20">
-        <div className="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-cyan-400/15 blur-3xl" />
-        <div className="relative">
-          <div className="mb-8 flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Currently building</span>
-            <span className="rounded-full border border-emerald-300/20 bg-emerald-300/10 px-2.5 py-1 text-[9px] font-bold text-emerald-200">OPEN TO COLLAB</span>
-          </div>
-          <div className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-cyan-300 to-violet-400 text-2xl font-black text-[#10182a]">DW</div>
-          <h2 className="mt-5 text-lg font-bold text-white">Ideas into impact.</h2>
-          <p className="mt-2 text-xs leading-6 text-slate-400">Building practical tools at the intersection of cybersecurity, software, and thoughtful design.</p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <span className="rounded-full bg-white/5 px-3 py-1.5 text-[10px] font-semibold text-slate-300">Security</span>
-            <span className="rounded-full bg-white/5 px-3 py-1.5 text-[10px] font-semibold text-slate-300">Full-stack</span>
-            <span className="rounded-full bg-white/5 px-3 py-1.5 text-[10px] font-semibold text-slate-300">Open source</span>
-          </div>
-        </div>
-      </aside>
+      <h1 className="text-4xl md:text-5xl font-black tracking-tight text-white leading-tight">
+        I build modern, scalable web applications
+      </h1>
+      <p className="text-base text-zinc-400 leading-relaxed max-w-2xl">
+        I am <span className="text-white font-medium">Daniel Wambua</span>, also known as Havoc. I build security-focused software and interactive web experiences with React, Next.js, and TypeScript.
+      </p>
+      <div className="flex flex-wrap gap-4 pt-2">
+        <a
+          href="https://cal.com/mr-havoc-byumjv"
+          target="_blank"
+          className="px-5 py-2.5 bg-white text-black hover:bg-zinc-200 rounded-xl text-xs font-bold transition-all shadow-lg active:scale-95"
+        >
+          Schedule Call
+        </a>
+        <a
+          href="mailto:havocxsec@proton.me"
+          className="px-5 py-2.5 bg-zinc-900 text-white hover:bg-zinc-800 border border-zinc-800 rounded-xl text-xs font-bold transition-all active:scale-95"
+        >
+          Send Email
+        </a>
+      </div>
     </section>
   );
 }`,
@@ -91,59 +72,51 @@ export default function Hero() {
 
 const SELECTED_PROJECTS = [
   {
-    title: "BlackBook MCP",
-    desc: "A searchable cybersecurity knowledge platform connecting research, technical documentation, and security intelligence.",
-    tech: ["Cybersecurity", "MCP"],
-    tone: "#8b7bff",
+    title: "BLACKBOOK MCP",
+    desc: "A cybersecurity knowledge platform that connects research, technical documentation, and security intelligence in one searchable system.",
+    tech: ["Cybersecurity", "MCP", "Knowledge Management"],
   },
   {
-    title: "Vanta",
-    desc: "A security operations workspace for monitoring digital assets, investigating threats, and tracking vulnerabilities.",
-    tech: ["Security operations", "Monitoring"],
-    tone: "#ff9b72",
+    title: "VANTA",
+    desc: "A centralized security operations platform for monitoring digital assets, investigating threats, tracking vulnerabilities, and managing security events.",
+    tech: ["Cybersecurity", "Threat Monitoring", "Security Operations"],
   },
   {
-    title: "CyberHub",
-    desc: "A practical resource hub for security tools, learning materials, references, and developer workflows.",
-    tech: ["Developer tools", "Learning"],
-    tone: "#58d6c6",
+    title: "CYBERHUB",
+    desc: "A cybersecurity resource hub with tools, learning materials, references, and technical resources for researchers, developers, and learners.",
+    tech: ["Cybersecurity", "Learning Resources", "Developer Tools"],
   },
   {
-    title: "Personal CV",
-    desc: "A structured résumé and portfolio experience built with Svelte and JSON Resume.",
-    tech: ["Svelte", "JSON Resume"],
-    tone: "#f0c66e",
+    title: "PERSONAL CV",
+    desc: "A personal resume and portfolio built with Svelte and JSON Resume, featuring structured professional information, project showcases, and automated PDF generation.",
+    tech: ["Svelte", "JSON Resume", "PDF Generation"],
   },
 ];
 
 export default function Projects() {
   return (
-    <section id="work" className="space-y-7">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300">Selected work</p>
-          <h2 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Built to be useful.</h2>
-        </div>
-        <p className="max-w-sm text-xs leading-5 text-slate-400">A few projects exploring security, knowledge, and better developer experiences.</p>
+    <section id="projects" className="space-y-8">
+      <div>
+        <h2 className="text-xl font-bold tracking-tight text-white">Selected Projects</h2>
+        <p className="text-xs text-zinc-500 mt-1">Digital creations focusing on speed, performance, and user experience.</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {SELECTED_PROJECTS.map((project) => (
-          <article key={project.title} className="group rounded-2xl border border-white/10 bg-[#111a2e] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-[#141f36]">
-            <div className="mb-5 flex items-center justify-between">
-              <span className="grid h-10 w-10 place-items-center rounded-xl text-lg font-black text-[#0b1020]" style={{ backgroundColor: project.tone }}>
-                {project.title.slice(0, 1)}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {SELECTED_PROJECTS.map((p, i) => (
+          <div key={i} className="p-6 bg-zinc-950 border border-zinc-900 rounded-2xl hover:border-zinc-700 transition-colors duration-300 space-y-4">
+            <div className="flex justify-between items-start">
+              <h3 className="text-sm font-extrabold text-white tracking-widest uppercase">{p.title}</h3>
+              <span className="text-[10px] bg-zinc-900 border border-zinc-800 text-zinc-400 px-2 py-0.5 rounded font-semibold">
+                {p.tech[0]}
               </span>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Featured project</span>
             </div>
-            <h3 className="text-base font-bold text-white">{project.title}</h3>
-            <p className="mt-2 min-h-10 text-xs leading-5 text-slate-400">{project.desc}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {project.tech.map((technology) => (
-                <span key={technology} className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[9px] font-semibold text-slate-300">{technology}</span>
+            <p className="text-xs text-zinc-400 leading-relaxed min-h-[40px]">{p.desc}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {p.tech.map((t, idx) => (
+                <span key={idx} className="text-[9px] bg-zinc-900 text-zinc-500 px-2 py-0.5 rounded border border-zinc-800/50">{t}</span>
               ))}
             </div>
-          </article>
+          </div>
         ))}
       </div>
     </section>
@@ -153,47 +126,54 @@ export default function Projects() {
 
 export default function AboutMe() {
   return (
-    <section id="about" className="grid gap-8 border-t border-white/10 pt-8 md:grid-cols-[1fr_1fr_0.8fr]">
+    <section id="about" className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6 border-t border-zinc-900">
       <div className="space-y-3">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-violet-300">A little about me</p>
-        <h3 className="text-lg font-bold text-white">Curious by nature. Careful by design.</h3>
-        <p className="text-xs leading-6 text-slate-400">I enjoy making complex systems easier to understand and building software people can rely on.</p>
+        <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Expertise</h3>
+        <h4 className="text-sm font-bold text-white uppercase">Cybersecurity & Software Development</h4>
+        <p className="text-xs text-zinc-400 leading-relaxed">
+          Building security tools, research workflows, and practical web applications.
+        </p>
       </div>
 
       <div className="space-y-3">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300">What I value</p>
-        <ul className="space-y-2 text-xs text-slate-300">
-          <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />Clear, maintainable engineering</li>
-          <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-violet-300" />Security as a foundation</li>
-          <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />Accessible, thoughtful design</li>
-        </ul>
+        <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Focus & Vision</h3>
+        <h4 className="text-sm font-bold text-white uppercase">Clean Architecture & AI</h4>
+        <p className="text-xs text-zinc-400 leading-relaxed">
+          Prioritizing performance, clean architecture, and exploring the intersection of AI integration with web interactivity.
+        </p>
       </div>
 
-      <div id="contact" className="space-y-3">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-300">Say hello</p>
-        <h3 className="text-lg font-bold text-white">Let&apos;s make something matter.</h3>
-        <div className="flex flex-wrap gap-x-4 gap-y-2 pt-1 text-xs">
-          <a href="mailto:${EMAIL}" className="text-slate-300 transition-colors hover:text-cyan-300">Email</a>
-          <a href="${GITHUB_PROFILE}" target="_blank" rel="noopener noreferrer" className="text-slate-300 transition-colors hover:text-cyan-300">GitHub</a>
-          <a href="${LINKEDIN_URL}" target="_blank" rel="noopener noreferrer" className="text-slate-300 transition-colors hover:text-cyan-300">LinkedIn</a>
-          <a href="${TWITTER_URL}" target="_blank" rel="noopener noreferrer" className="text-slate-300 transition-colors hover:text-cyan-300">X</a>
-          <a href="${GUNS_LOL_URL}" target="_blank" rel="noopener noreferrer" className="text-slate-300 transition-colors hover:text-cyan-300">Guns.lol</a>
-          <a href="${BLOG_URL}" target="_blank" rel="noopener noreferrer" className="text-slate-300 transition-colors hover:text-cyan-300">Blog</a>
+      <div className="space-y-3" id="contact">
+        <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Social Channels</h3>
+        <h4 className="text-sm font-bold text-white uppercase">Let's Connect</h4>
+        <div className="flex flex-col gap-2 pt-1">
+          <a href="https://github.com/Daniel-wambua" target="_blank" className="text-xs text-zinc-400 hover:text-white flex items-center gap-1.5">
+            📁 GitHub /Daniel-wambua
+          </a>
+          <a href="${LINKEDIN_URL}" target="_blank" rel="noopener noreferrer" className="text-xs text-zinc-400 hover:text-white flex items-center gap-1.5">
+            💼 LinkedIn /in/daniel-wambua-a312b32b8
+          </a>
+          <a href="${TWITTER_URL}" target="_blank" rel="noopener noreferrer" className="text-xs text-zinc-400 hover:text-white flex items-center gap-1.5">
+            🐦 X @HavocRichie
+          </a>
+          <a href="${GUNS_LOL_URL}" target="_blank" rel="noopener noreferrer" className="text-xs text-zinc-400 hover:text-white flex items-center gap-1.5">
+            🔗 Guns.lol
+          </a>
         </div>
       </div>
     </section>
   );
 }`,
   "src/index.css": `:root {
-  --primary: #67e8f9;
-  --background: #0b1020;
+  --primary: #007acc;
+  --background: #0a0a0a;
 }
 
 body {
   margin: 0;
-  font-family: 'Geist', -apple-system, sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
   background-color: var(--background);
-  color: #f1f5f9;
+  color: #f3f3f3;
 }`,
   "tailwind.config.js": `/** @type {import('tailwindcss').Config} */
 module.exports = {

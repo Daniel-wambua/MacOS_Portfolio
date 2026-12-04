@@ -1,0 +1,25 @@
+# Daniel Wambua (Havoc)
+
+> Daniel Wambua, also known as Havoc and Richie Havoc, is a cybersecurity researcher and software developer who builds security-focused tools and interactive web experiences.
+
+## Portfolio
+
+- Website: https://macfolio.havocx.me
+- Blog: https://havocsec.dev
+- Focus: cybersecurity research, security tooling, web application development
+- Technical skills: React.js, Next.js, TypeScript, Tailwind CSS, Sass, Node.js, Express, MongoDB, PostgreSQL, Git, GitHub, and Docker
+
+## Selected projects
+
+- [BlackBook MCP](https://blackbook.havocsec.me): A cybersecurity research and knowledge-management server that organizes and connects security intelligence using MCP, Python, SQLite, and FTS5.
+- [Vanta](https://vanta.havocsec.me): A security operations platform focused on threat intelligence, vulnerability management, and incident investigations.
+- [CyberHub](https://cyberhub.havocsec.dev): A resource hub for cybersecurity tools, learning materials, and references.
+- [Personal CV](https://cv.havocsec.me): A digital resume built with Svelte and JSON Resume.
+
+## Contact and profiles
+
+- Email: havocxsec@proton.me
+- GitHub: https://github.com/Daniel-wambua
+- LinkedIn: https://www.linkedin.com/in/daniel-wambua-a312b32b8/
+- X: https://x.com/HavocRichie
+- Guns.lol: https://guns.lol/0xhavoc
