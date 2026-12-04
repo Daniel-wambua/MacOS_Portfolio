@@ -1,3 +1,5 @@
+import { GUNS_LOL_URL, LINKEDIN_URL, TWITTER_URL } from "@constants/env";
+
 export const INITIAL_FILES = {
   "src/App.jsx": `import React from 'react';
 import Hero from './components/Hero';
@@ -148,11 +150,14 @@ export default function AboutMe() {
           <a href="https://github.com/Daniel-wambua" target="_blank" className="text-xs text-zinc-400 hover:text-white flex items-center gap-1.5">
             📁 GitHub /Daniel-wambua
           </a>
-          <a href="https://www.linkedin.com/in/Daniel-wambua/" target="_blank" className="text-xs text-zinc-400 hover:text-white flex items-center gap-1.5">
-            💼 LinkedIn /in/Daniel-wambua
+          <a href="${LINKEDIN_URL}" target="_blank" rel="noopener noreferrer" className="text-xs text-zinc-400 hover:text-white flex items-center gap-1.5">
+            💼 LinkedIn /in/daniel-wambua-a312b32b8
           </a>
-          <a href="https://x.com/richiehavoc" target="_blank" className="text-xs text-zinc-400 hover:text-white flex items-center gap-1.5">
-            🐦 Twitter @richiehavoc
+          <a href="${TWITTER_URL}" target="_blank" rel="noopener noreferrer" className="text-xs text-zinc-400 hover:text-white flex items-center gap-1.5">
+            🐦 X @HavocRichie
+          </a>
+          <a href="${GUNS_LOL_URL}" target="_blank" rel="noopener noreferrer" className="text-xs text-zinc-400 hover:text-white flex items-center gap-1.5">
+            🔗 Guns.lol
           </a>
         </div>
       </div>

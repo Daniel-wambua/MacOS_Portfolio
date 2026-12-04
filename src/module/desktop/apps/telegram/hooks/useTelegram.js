@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { INITIAL_CHATS } from "../data/telegramData";
+import { GUNS_LOL_URL, LINKEDIN_URL, TWITTER_URL } from "@constants/env";
 
 const useTelegram = () => {
   const [chats, setChats] = useState(() => {
@@ -127,8 +128,7 @@ const useTelegram = () => {
           reply =
             "Core Stack:\n• **Frontend**: Svelte, Vue, Astro, React, Next.js, TypeScript\n• **Styling**: CSS, Sass, Tailwind CSS\n• **Backend**: Node.js, Express, Golang, Bun, tRPC\n• **Databases**: PostgreSQL, MongoDB\n• **Tools**: Git, GitHub, Docker";
         } else if (cmd.includes("/contact")) {
-          reply =
-            "Get in touch:\n• Email: havocxsec@proton.me\n• Twitter: @richiehavoc\n• LinkedIn: /in/Daniel-wambua";
+          reply = `Get in touch:\n• Email: havocxsec@proton.me\n• X: ${TWITTER_URL}\n• LinkedIn: ${LINKEDIN_URL}\n• Guns.lol: ${GUNS_LOL_URL}`;
         } else if (cmd.includes("/help")) {
           reply =
             "Available Commands:\n• `/start` - Start the helper\n• `/projects` - List developer projects\n• `/skills` - View technical skill list\n• `/contact` - Get direct emails/socials";

@@ -347,7 +347,7 @@ const TelegramSidebarDrawer = ({
               },
               {
                 name: "Richie Havoc",
-                role: "@richiehavoc",
+                role: "@HavocRichie",
                 color: "bg-[#2AABEE]",
                 initial: "R",
                 id: "react_group",

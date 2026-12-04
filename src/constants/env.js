@@ -8,8 +8,9 @@ export const PROJECT_4_URL = "https://cv.havocsec.me";
 export const PROJECT_4_GITHUB = "https://github.com/Daniel-wambua/cv";
 
 export const GITHUB_PROFILE = "https://github.com/Daniel-wambua";
-export const TWITTER_URL = "https://x.com/richiehavoc";
-export const LINKEDIN_URL = "https://www.linkedin.com/in/Daniel-wambua/";
+export const TWITTER_URL = "https://x.com/HavocRichie";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/daniel-wambua-a312b32b8/";
+export const GUNS_LOL_URL = "https://guns.lol/0xhavoc";
 export const GITHUB_USERNAME = GITHUB_PROFILE.replace(/\/+$/, "").split("/").pop();
 
 export const PORTFOLIO_URL = "https://havocsec.me";

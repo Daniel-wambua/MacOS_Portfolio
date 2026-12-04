@@ -1,4 +1,4 @@
-import { GITHUB_PROFILE, TWITTER_URL, LINKEDIN_URL, PORTFOLIO_URL } from "./env";
+import { GITHUB_PROFILE, GUNS_LOL_URL, TWITTER_URL, LINKEDIN_URL, PORTFOLIO_URL } from "./env";
 
 export const socials = [
   {
@@ -32,5 +32,12 @@ export const socials = [
     bg: "#05b6f6",
     link: LINKEDIN_URL,
     img: "/brands/linkedin.webp",
+  },
+  {
+    id: 5,
+    text: "Guns.lol",
+    icon: "/system/icons/ui/share.svg",
+    bg: "#555555",
+    link: GUNS_LOL_URL,
   },
 ];
