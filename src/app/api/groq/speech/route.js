@@ -26,7 +26,7 @@ export async function POST(req) {
     const payload = {
       model: "canopylabs/orpheus-v1-english",
       input,
-      voice: "hannah",
+      voice: "diana",
       response_format: "wav",
     };
 
