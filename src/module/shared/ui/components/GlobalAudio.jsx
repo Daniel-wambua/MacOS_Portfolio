@@ -35,7 +35,7 @@ export default function GlobalAudio() {
       try {
         const clientId = process.env.NEXT_PUBLIC_JAMENDO_CLIENT_ID;
         const res = await fetch(
-          `https://api.jamendo.com/v3.0/tracks/?client_id=${clientId}&format=json&limit=25&tags=pop&order=popularity_total_desc`,
+          `https://api.jamendo.com/v3.0/tracks/?client_id=${clientId}&format=json&limit=25&include=musicinfo&tags=pop&order=popularity_total_desc`,
         );
         const data = await res.json();
 
@@ -55,7 +55,7 @@ export default function GlobalAudio() {
               coverText: getCoverEmoji(track.name),
               coverUrl: coverUrl,
               url: track.audio,
-              language: "English",
+              language: track.musicinfo?.lang || "Unknown",
             };
           });
 
