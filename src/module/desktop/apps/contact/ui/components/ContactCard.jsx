@@ -1,52 +1,39 @@
 import { Copy, Check } from "lucide-react";
 
-const ContactCard = ({ _label, email, phone, copied, onCopy }) => (
-  <>
-    <img src={"/contacts/avatars/havoc.webp"} alt="Daniel Wambua" className="w-20 rounded-full" />
-    <h3>Let's Connect</h3>
-    <p>
-      Cybersecurity researcher and software developer—let's connect and create something impactful.
+const ContactCard = ({ email, copied, onCopy }) => (
+  <section className="space-y-3">
+    <img
+      src="/contacts/avatars/havoc.webp"
+      alt="Daniel Wambua"
+      className="size-32 rounded-full object-cover"
+    />
+    <h3 className="text-3xl font-semibold text-zinc-100">Let's Connect</h3>
+    <p className="max-w-6xl text-lg leading-relaxed text-zinc-400">
+      Whether you have an innovative idea, a bug that needs squashing, an exciting hackathon or CTF
+      opportunity, a job offer, or simply want to discuss technology, I'd love to hear from you.
     </p>
-    <div
-      className="flex items-center gap-3 cursor-pointer group"
+    <button
+      type="button"
+      aria-label={`Copy email address ${email}`}
+      className="group inline-flex items-center gap-3 pt-1 text-left"
       onClick={() => onCopy(email, "email")}
     >
-      <p className="hover:text-blue-500 transition-colors">{email}</p>
+      <span className="text-lg font-semibold text-zinc-100 transition-colors group-hover:text-white">
+        {email}
+      </span>
       {copied === "email" ? (
-        <Check size={14} className="text-green-500 animate-in zoom-in" />
+        <Check size={16} className="text-green-400 animate-in zoom-in" />
       ) : (
         <Copy
-          size={14}
-          className="text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity"
+          size={16}
+          className="text-zinc-500 opacity-0 transition-opacity group-hover:opacity-100"
         />
       )}
       {copied === "email" && (
-        <span className="text-xs text-green-500 font-medium animate-in fade-in slide-in-from-left-1">
-          Copied!
-        </span>
+        <span className="text-xs font-medium text-green-400 animate-in fade-in">Copied!</span>
       )}
-    </div>
-
-    <div
-      className="flex items-center gap-3 cursor-pointer group"
-      onClick={() => onCopy(phone, "phone")}
-    >
-      <p className="hover:text-blue-500 transition-colors">{phone}</p>
-      {copied === "phone" ? (
-        <Check size={14} className="text-green-500 animate-in zoom-in" />
-      ) : (
-        <Copy
-          size={14}
-          className="text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity"
-        />
-      )}
-      {copied === "phone" && (
-        <span className="text-xs text-green-500 font-medium animate-in fade-in slide-in-from-left-1">
-          Copied!
-        </span>
-      )}
-    </div>
-  </>
+    </button>
+  </section>
 );
 
 export default ContactCard;

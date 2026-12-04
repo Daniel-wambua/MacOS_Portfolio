@@ -37,7 +37,7 @@ export const socials = [
     id: 5,
     text: "Guns.lol",
     icon: "/system/icons/ui/share.svg",
-    bg: "#555555",
+    bg: "#08b51a",
     link: GUNS_LOL_URL,
   },
 ];

@@ -153,7 +153,12 @@
   }
 
   #contact {
-    @apply w-[600px] h-[450px] max-w-2xl absolute top-60 left-5/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    width: min(1100px, 90vw);
+    height: min(680px, 82vh);
+    top: 9vh;
+    left: 5vw;
+    max-width: none;
+    @apply absolute bg-[#171717] shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
 
     h2 {
       @apply font-bold text-sm text-center w-full;
@@ -165,10 +170,11 @@
 
     ul {
       li {
-        @apply rounded-lg p-3 hover:-translate-y-0.5 hover:scale-105 origin-center transition-all duration-300;
+        min-height: 140px;
+        @apply rounded-xl p-4 hover:-translate-y-0.5 hover:scale-105 origin-center transition-all duration-300;
 
         a {
-          @apply space-y-5;
+          @apply flex h-full flex-col justify-between;
         }
 
         p {

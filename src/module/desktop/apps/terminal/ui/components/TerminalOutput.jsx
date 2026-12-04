@@ -6,7 +6,7 @@ const TerminalOutput = () => (
     className="shrink-0 bg-[#e8e8e8]/50 border-b border-black/10 px-4 py-3 flex items-center"
   >
     <WindowControls target="terminal" />
-    <h2 className="flex-1 text-center text-[13px] font-semibold text-gray-700">Havoc — -zsh</h2>
+    <h2 className="flex-1 text-center text-[13px] font-semibold text-gray-700">havoc — zsh</h2>
   </div>
 );
 

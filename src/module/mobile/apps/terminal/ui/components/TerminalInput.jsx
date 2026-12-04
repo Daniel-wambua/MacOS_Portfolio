@@ -2,20 +2,13 @@ import React, { useEffect, useState } from "react";
 import { Terminal as XTerm } from "xterm";
 import "xterm/css/xterm.css";
 import { FitAddon } from "@xterm/addon-fit";
-import { techStack, projects } from "@constants";
+import { executeTerminalCommand, TERMINAL_SHORTCUTS } from "@module/shared/terminalCommands";
 import useWindowsStore from "@store/window";
 
 const TerminalInput = ({ terminalRef, xtermRef, fitAddonRef, commandRef }) => {
   const [activeTerm, setActiveTerm] = useState(null);
 
-  const shortcutKeys = [
-    { label: "help", cmd: "help" },
-    { label: "clear", cmd: "clear" },
-    { label: "techstack", cmd: "techstack" },
-    { label: "projects", cmd: "projects" },
-    { label: "whoami", cmd: "whoami" },
-    { label: "sudo", cmd: "sudo" },
-  ];
+  const shortcutKeys = TERMINAL_SHORTCUTS;
 
   const handleShortcutClick = (cmd) => {
     const term = activeTerm;
@@ -33,75 +26,9 @@ const TerminalInput = ({ terminalRef, xtermRef, fitAddonRef, commandRef }) => {
       term.write("\r\n\x1b[1;32mhavoc@macbook ~ %\x1b[0m ");
     };
 
-    if (cmd === "clear") {
-      term.clear();
-      prompt();
-      commandRef.current = "";
-      return;
-    }
-
-    const args = cmd.split(" ");
-    const baseCmd = args[0].toLowerCase();
-
-    switch (baseCmd) {
-      case "help":
-        println("\x1b[1;38;2;219;39;119m=== Available Commands ===\x1b[0m");
-        println(
-          "\x1b[1;38;2;16;185;129mhelp\x1b[0m      \x1b[38;2;75;85;99m- Show help message\x1b[0m",
-        );
-        println("\x1b[1;38;2;16;185;129mclear\x1b[0m     \x1b[38;2;75;85;99m- Clear screen\x1b[0m");
-        println("\x1b[1;38;2;16;185;129mecho\x1b[0m      \x1b[38;2;75;85;99m- Print text\x1b[0m");
-        println(
-          "\x1b[1;38;2;16;185;129mdate\x1b[0m      \x1b[38;2;75;85;99m- Print date/time\x1b[0m",
-        );
-        println(
-          "\x1b[1;38;2;16;185;129mwhoami\x1b[0m    \x1b[38;2;75;85;99m- Print current user\x1b[0m",
-        );
-        println(
-          "\x1b[1;38;2;16;185;129mtechstack\x1b[0m \x1b[38;2;75;85;99m- Display tech stack\x1b[0m",
-        );
-        println(
-          "\x1b[1;38;2;16;185;129mprojects\x1b[0m  \x1b[38;2;75;85;99m- Display portfolio projects\x1b[0m",
-        );
-        println(
-          "\x1b[1;38;2;16;185;129msudo\x1b[0m      \x1b[38;2;75;85;99m- Run superuser command\x1b[0m",
-        );
-        break;
-      case "techstack":
-        println("\x1b[1;38;2;219;39;119m=== Tech Stack ===\x1b[0m");
-        techStack.forEach(({ category, items }) => {
-          println(`\x1b[1;38;2;6;182;212m${category}:\x1b[0m`);
-          println(`\x1b[38;2;75;85;99m${items.join(", ")}\x1b[0m`);
-        });
-        break;
-      case "projects":
-        println("\x1b[1;38;2;219;39;119m=== Portfolio Projects ===\x1b[0m");
-        projects.forEach((proj) => {
-          println(`\x1b[1;38;2;16;185;129m• ${proj.title}\x1b[0m`);
-          println("\x1b[1;38;2;245;158;11mDescription:\x1b[0m");
-          println(`\x1b[38;2;75;85;99m${proj.description}\x1b[0m`);
-          if (proj.link) {
-            println("\x1b[1;38;2;6;182;212mLive Demo:\x1b[0m");
-            println(`\x1b[4;38;2;37;99;235m${proj.link}\x1b[0m`);
-          }
-          if (proj.github) {
-            println("\x1b[1;38;2;6;182;212mGitHub:\x1b[0m");
-            println(`\x1b[4;38;2;37;99;235m${proj.github}\x1b[0m`);
-          }
-          println("");
-        });
-        break;
-      case "whoami":
-        println("\x1b[38;2;75;85;99mdaniel\x1b[0m");
-        break;
-      case "sudo":
-        println(
-          "\x1b[31mdaniel is not in the sudoers file. This incident will be reported.\x1b[0m",
-        );
-        break;
-      default:
-        println(`\x1b[31mzsh: command not found: ${baseCmd}\x1b[0m`);
-    }
+    const result = executeTerminalCommand(cmd);
+    if (result.clear) term.clear();
+    else result.lines.forEach(println);
 
     commandRef.current = "";
     prompt();
@@ -210,81 +137,9 @@ const TerminalInput = ({ terminalRef, xtermRef, fitAddonRef, commandRef }) => {
             return;
           }
 
-          const args = cmd.split(" ");
-          const baseCmd = args[0].toLowerCase();
-
-          switch (baseCmd) {
-            case "help":
-              println("\x1b[1;38;2;219;39;119m=== Available Commands ===\x1b[0m");
-              println(
-                "\x1b[1;38;2;16;185;129mhelp\x1b[0m      \x1b[38;2;75;85;99m- Show help message\x1b[0m",
-              );
-              println(
-                "\x1b[1;38;2;16;185;129mclear\x1b[0m     \x1b[38;2;75;85;99m- Clear screen\x1b[0m",
-              );
-              println(
-                "\x1b[1;38;2;16;185;129mecho\x1b[0m      \x1b[38;2;75;85;99m- Print text\x1b[0m",
-              );
-              println(
-                "\x1b[1;38;2;16;185;129mdate\x1b[0m      \x1b[38;2;75;85;99m- Print date/time\x1b[0m",
-              );
-              println(
-                "\x1b[1;38;2;16;185;129mwhoami\x1b[0m    \x1b[38;2;75;85;99m- Print current user\x1b[0m",
-              );
-              println(
-                "\x1b[1;38;2;16;185;129mtechstack\x1b[0m \x1b[38;2;75;85;99m- Display tech stack\x1b[0m",
-              );
-              println(
-                "\x1b[1;38;2;16;185;129mprojects\x1b[0m  \x1b[38;2;75;85;99m- Display portfolio projects\x1b[0m",
-              );
-              println(
-                "\x1b[1;38;2;16;185;129msudo\x1b[0m      \x1b[38;2;75;85;99m- Run superuser command\x1b[0m",
-              );
-              break;
-            case "clear":
-              t.clear();
-              break;
-            case "echo":
-              println(args.slice(1).join(" "));
-              break;
-            case "date":
-              println(new Date().toString());
-              break;
-            case "whoami":
-              println("\x1b[38;2;75;85;99mdaniel\x1b[0m");
-              break;
-            case "sudo":
-              println(
-                "\x1b[31mdaniel is not in the sudoers file. This incident will be reported.\x1b[0m",
-              );
-              break;
-            case "techstack":
-              println("\x1b[1;38;2;219;39;119m=== Tech Stack ===\x1b[0m");
-              techStack.forEach(({ category, items }) => {
-                println(`\x1b[1;38;2;6;182;212m${category}:\x1b[0m`);
-                println(`\x1b[38;2;75;85;99m${items.join(", ")}\x1b[0m`);
-              });
-              break;
-            case "projects":
-              println("\x1b[1;38;2;219;39;119m=== Portfolio Projects ===\x1b[0m");
-              projects.forEach((proj) => {
-                println(`\x1b[1;38;2;16;185;129m• ${proj.title}\x1b[0m`);
-                println("\x1b[1;38;2;245;158;11mDescription:\x1b[0m");
-                println(`\x1b[38;2;75;85;99m${proj.description}\x1b[0m`);
-                if (proj.link) {
-                  println("\x1b[1;38;2;6;182;212mLive Demo:\x1b[0m");
-                  println(`\x1b[4;38;2;37;99;235m${proj.link}\x1b[0m`);
-                }
-                if (proj.github) {
-                  println("\x1b[1;38;2;6;182;212mGitHub:\x1b[0m");
-                  println(`\x1b[4;38;2;37;99;235m${proj.github}\x1b[0m`);
-                }
-                println("");
-              });
-              break;
-            default:
-              println(`\x1b[31mzsh: command not found: ${baseCmd}\x1b[0m`);
-          }
+          const result = executeTerminalCommand(cmd);
+          if (result.clear) t.clear();
+          else result.lines.forEach(println);
 
           commandRef.current = "";
           prompt();

@@ -64,6 +64,10 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). The core desktop runs without adding API keys. Configure the optional services below for their related features.
 
+## Deploy to Vercel
+
+Use the Next.js framework preset and its default output handling. If this Vercel project was previously configured for the Vite version, clear the custom Output Directory override (for example, `dist`) in Project Settings → Build and Development Settings.
+
 ### Configuration
 
 - `GROQ_API_KEY` enables Siri's AI responses. Keep it server-side.
